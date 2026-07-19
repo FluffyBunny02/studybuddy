@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy - System States Showcase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        .animate-shimmer {
+            background: linear-gradient(90deg, #eff4ff 25%, #dce9ff 50%, #eff4ff 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "tertiary-container": "#996100",
+                      "surface-bright": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed-variant": "#005321",
+                      "on-tertiary-fixed": "#2a1700",
+                      "error": "#ba1a1a",
+                      "primary-container": "#2563eb",
+                      "error-container": "#ffdad6",
+                      "primary": "#004ac6",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-primary-fixed": "#00174b",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#784b00",
+                      "on-primary-container": "#eeefff",
+                      "secondary-fixed-dim": "#4ae176",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-container": "#ffeedd",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary": "#006e2f",
+                      "outline-variant": "#c3c6d7",
+                      "on-secondary-container": "#007432",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed": "#002109",
+                      "background": "#f8f9ff",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-surface-variant": "#434655",
+                      "outline": "#737686",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-fixed": "#6bff8f",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-tint": "#0053db",
+                      "inverse-surface": "#213145",
+                      "surface-variant": "#d3e4fe",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-dim": "#cbdbf5",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "secondary-container": "#6bff8f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "unit": "4px",
+                      "margin-desktop": "48px",
+                      "max-width": "1440px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- SIDE NAVIGATION SHELL -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:border-r dark:border-outline-variant p-md z-50 overflow-y-auto">
+<div class="mb-xl px-sm">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">StudyBuddy</h1>
+<p class="text-label-sm text-on-surface-variant">AI Study Companion</p>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-label-md text-label-md">Library</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+<span class="font-label-md text-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">AI Workspace</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-label-md text-label-md">Flashcards</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-label-md text-label-md">Quiz</span>
+</a>
+<div class="pt-lg pb-sm px-md">
+<span class="text-label-sm font-bold text-outline uppercase tracking-wider">Analysis</span>
+</div>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+</nav>
+<div class="mt-auto space-y-xs border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<div class="flex items-center gap-md px-md py-sm mt-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">JD</div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold">John Doe</span>
+<span class="text-[10px] text-on-surface-variant">Pro Student</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TOP BAR -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg md:pl-[304px]">
+<div class="flex items-center bg-surface-container-low px-md py-xs rounded-full border border-outline-variant w-full max-w-md">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-sm" placeholder="Search topics, flashcards..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="bg-primary text-on-primary px-lg py-xs rounded-full font-label-md hover:shadow-lg transition-all hidden sm:block">
+                New Study Session
+            </button>
+</div>
+</header>
+<!-- MAIN CONTENT CANVAS -->
+<main class="md:ml-[280px] p-lg space-y-xl max-w-max-width mx-auto">
+<!-- SECTION 1: SKELETON LOADING STATE FOR DASHBOARD -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-md font-headline-md">1. Dashboard Skeleton</h2>
+<span class="px-sm py-xs bg-surface-container text-primary text-label-sm rounded-full">Simulating Load</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<!-- Stat Card Skeleton x4 -->
+<div class="p-md bg-surface-container-lowest rounded-xl shadow-sm space-y-sm">
+<div class="w-10 h-10 rounded-lg animate-shimmer"></div>
+<div class="h-4 w-2/3 animate-shimmer rounded"></div>
+<div class="h-8 w-1/2 animate-shimmer rounded"></div>
+</div>
+<div class="p-md bg-surface-container-lowest rounded-xl shadow-sm space-y-sm">
+<div class="w-10 h-10 rounded-lg animate-shimmer"></div>
+<div class="h-4 w-2/3 animate-shimmer rounded"></div>
+<div class="h-8 w-1/2 animate-shimmer rounded"></div>
+</div>
+<div class="p-md bg-surface-container-lowest rounded-xl shadow-sm space-y-sm">
+<div class="w-10 h-10 rounded-lg animate-shimmer"></div>
+<div class="h-4 w-2/3 animate-shimmer rounded"></div>
+<div class="h-8 w-1/2 animate-shimmer rounded"></div>
+</div>
+<div class="p-md bg-surface-container-lowest rounded-xl shadow-sm space-y-sm">
+<div class="w-10 h-10 rounded-lg animate-shimmer"></div>
+<div class="h-4 w-2/3 animate-shimmer rounded"></div>
+<div class="h-8 w-1/2 animate-shimmer rounded"></div>
+</div>
+</div>
+<!-- Bento Grid Skeleton -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md h-[400px]">
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm p-lg space-y-md">
+<div class="flex justify-between items-center">
+<div class="h-6 w-48 animate-shimmer rounded"></div>
+<div class="h-4 w-24 animate-shimmer rounded"></div>
+</div>
+<div class="w-full h-full pb-xl">
+<div class="w-full h-full animate-shimmer rounded-lg"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-lg space-y-md">
+<div class="h-6 w-32 animate-shimmer rounded"></div>
+<div class="space-y-sm pt-md">
+<div class="h-16 w-full animate-shimmer rounded-lg"></div>
+<div class="h-16 w-full animate-shimmer rounded-lg"></div>
+<div class="h-16 w-full animate-shimmer rounded-lg"></div>
+<div class="h-16 w-full animate-shimmer rounded-lg"></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant"/>
+<!-- SECTION 2: EMPTY STATE LIBRARY -->
+<section class="space-y-md">
+<h2 class="text-headline-md font-headline-md">2. Library Empty State</h2>
+<div class="bg-surface-container-low rounded-xl border border-dashed border-outline-variant h-[500px] flex flex-col items-center justify-center p-xl relative overflow-hidden">
+<!-- Background decorative elements -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-secondary/5 rounded-full blur-3xl"></div>
+<div class="max-w-md text-center space-y-md z-10">
+<div class="w-32 h-32 mx-auto relative mb-lg">
+<div class="absolute inset-0 bg-primary/10 rounded-full animate-pulse"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-primary" data-icon="auto_stories">auto_stories</span>
+</div>
+<span class="absolute -right-2 top-0 material-symbols-outlined text-secondary animate-bounce" data-icon="star">star</span>
+</div>
+<h3 class="text-headline-lg font-headline-lg">Your Library is Quiet</h3>
+<p class="text-body-lg text-on-surface-variant">It looks like you haven't uploaded any study materials yet. Start by dragging and dropping your notes or textbooks here!</p>
+<div class="pt-md flex flex-col sm:flex-row gap-md justify-center">
+<button class="bg-primary text-on-primary px-xl py-md rounded-xl font-label-md hover:shadow-xl hover:scale-[1.02] transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+                            Upload First File
+                        </button>
+<button class="bg-surface-container-highest text-primary px-xl py-md rounded-xl font-label-md hover:bg-surface-variant transition-all">
+                            Browse Samples
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant"/>
+<!-- SECTION 3: FRIENDLY 404 ERROR PAGE (MODAL-LIKE OVERLAY VIEW) -->
+<section class="space-y-md">
+<h2 class="text-headline-md font-headline-md">3. Friendly 404 State</h2>
+<div class="relative w-full h-[600px] bg-inverse-surface rounded-xl flex items-center justify-center overflow-hidden">
+
+<div class="glass-panel p-xl rounded-2xl max-w-2xl text-center z-10 space-y-lg shadow-2xl">
+<span class="text-primary font-bold text-label-sm tracking-widest uppercase">Error 404</span>
+<h2 class="text-display-lg font-display-lg text-on-surface">Did you lose your page marker?</h2>
+<p class="text-body-lg text-on-surface-variant">We couldn't find the page you're looking for. It might have been moved, deleted, or perhaps it's hiding in a different chapter.</p>
+<div class="grid grid-cols-2 gap-md text-left py-md">
+<div class="p-md bg-surface-container-low rounded-xl flex gap-md items-start cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="home">home</span>
+<div>
+<h4 class="font-bold text-on-surface">Go Home</h4>
+<p class="text-label-sm">Back to your study dashboard</p>
+</div>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl flex gap-md items-start cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="help_center">help_center</span>
+<div>
+<h4 class="font-bold text-on-surface">Get Help</h4>
+<p class="text-label-sm">Visit our support documentation</p>
+</div>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center justify-center gap-sm mx-auto group">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+                        Back to Previous Page
+                    </button>
+</div>
+</div>
+</section>
+<hr class="border-outline-variant"/>
+<!-- SECTION 4: UPLOAD FAILED DIALOG -->
+<section class="space-y-md">
+<h2 class="text-headline-md font-headline-md">4. Upload Failed Dialog</h2>
+<div class="bg-surface-dim p-xl rounded-xl min-h-[400px] flex items-center justify-center bg-opacity-30">
+<!-- Modal Backdrop Emulation -->
+<div class="bg-surface-container-lowest shadow-2xl rounded-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="bg-error-container p-xl flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-on-error rounded-full flex items-center justify-center text-error mb-md shadow-sm">
+<span class="material-symbols-outlined text-[40px]" data-icon="error">error</span>
+</div>
+<h3 class="text-headline-md text-on-error-container">Upload Failed</h3>
+<p class="text-label-md text-on-error-container opacity-80 mt-xs">Chemistry_Final_Notes.pdf (14.2 MB)</p>
+</div>
+<div class="p-xl space-y-lg">
+<div class="p-md bg-error/5 border border-error/10 rounded-xl">
+<p class="text-label-md font-bold text-error flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="wifi_off">wifi_off</span>
+                                Network connection lost
+                            </p>
+<p class="text-label-sm text-on-surface-variant mt-xs leading-relaxed">
+                                Your internet connection was interrupted while uploading. Please check your signal and try again.
+                            </p>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between text-label-sm mb-1">
+<span class="text-on-surface-variant">Progress</span>
+<span class="font-bold">42%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-error w-[42%] h-full rounded-full"></div>
+</div>
+</div>
+<div class="flex gap-md">
+<button class="flex-1 px-lg py-md rounded-xl font-label-md border border-outline-variant hover:bg-surface-container-low transition-colors">
+                                Cancel
+                            </button>
+<button class="flex-1 px-lg py-md rounded-xl font-label-md bg-primary text-on-primary hover:bg-primary-container shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+                                Retry Upload
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="md:ml-[280px] p-lg border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md text-on-surface-variant text-label-sm">
+<p>© 2024 StudyBuddy AI Learning Inc.</p>
+<div class="flex gap-lg">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<!-- FAB for quick context -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center z-50 group">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+<span class="absolute right-full mr-md bg-inverse-surface text-inverse-on-surface px-md py-xs rounded-lg text-label-sm opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Start New Session</span>
+</button>
+<script>
+        // Simple micro-interaction for the "Retry" button
+        document.querySelector('button:has(.material-symbols-outlined[data-icon="refresh"])')?.addEventListener('click', function() {
+            const btn = this;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            icon.classList.add('animate-spin');
+            btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Retrying...';
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span> Success';
+                btn.classList.replace('bg-primary', 'bg-secondary');
+            }, 2000);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quiz Results - StudyBuddy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#737686",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#00174b",
+                        "inverse-surface": "#213145",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-container": "#6bff8f",
+                        "on-tertiary-fixed": "#2a1700",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#996100",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#2563eb",
+                        "on-secondary-fixed": "#002109",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary": "#004ac6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-background": "#0b1c30",
+                        "on-surface-variant": "#434655",
+                        "tertiary": "#784b00",
+                        "secondary-fixed": "#6bff8f",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary-fixed-variant": "#005321",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface": "#f8f9ff",
+                        "secondary": "#006e2f",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0053db",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary-container": "#007432",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-container": "#ffeedd",
+                        "primary-fixed": "#dbe1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "max-width": "1440px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Confetti Effect Layer -->
+<canvas class="confetti-canvas" id="confetti"></canvas>
+<!-- Side Navigation (Shared Component) -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest shadow-sm z-50">
+<div class="flex flex-col h-full p-md overflow-y-auto">
+<div class="mb-xl px-md">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">StudyBuddy</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">AI Study Companion</p>
+</div>
+<nav class="flex-1 space-y-sm">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="text-label-md font-label-md">Quiz</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="text-label-md font-label-md">Library</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-label-md font-label-md">AI Workspace</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="text-label-md font-label-md">Flashcards</span>
+</a>
+<div class="pt-md pb-xs px-md">
+<span class="text-[10px] font-bold uppercase tracking-wider text-outline">Personal</span>
+</div>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-md font-label-md">Planner</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="text-label-md font-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-md mb-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">JD</div>
+<div>
+<p class="text-label-md font-label-md">Jane Doe</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Pro Plan</p>
+</div>
+</div>
+<button class="w-full py-sm bg-primary text-on-primary rounded-lg font-bold text-label-md transition-transform active:scale-95">
+                    New Study Session
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:pl-[280px] min-h-screen">
+<!-- Top App Bar (Shared Component) -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined md:hidden" data-icon="menu">menu</span>
+<h2 class="text-headline-md font-headline-md font-bold text-primary">Quiz Results</h2>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center bg-surface-container-high px-md py-xs rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-64" placeholder="Search resources..." type="text"/>
+</div>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+</div>
+</header>
+<!-- Results Dashboard -->
+<div class="max-w-6xl mx-auto px-gutter py-xl">
+<!-- Hero Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<!-- Main Score Card -->
+<div class="md:col-span-8 glass-card rounded-xl p-xl flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+<!-- Background Accent -->
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-12 -left-12 w-48 h-48 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="text-center z-10">
+<div class="inline-flex items-center justify-center w-20 h-20 bg-secondary-container rounded-full mb-md animate-bounce">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl" data-icon="emoji_events" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<h3 class="text-headline-lg font-headline-lg mb-xs">Excellent Work, Jane!</h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-xl">You've mastered the "Cell Biology Advanced" module.</p>
+<div class="flex items-baseline justify-center gap-xs">
+<span class="text-[80px] font-bold text-primary leading-none">18</span>
+<span class="text-headline-lg text-outline">/ 20</span>
+</div>
+<p class="text-label-md font-label-md uppercase tracking-widest text-outline mt-xs">Correct Answers</p>
+</div>
+<div class="w-full mt-xl grid grid-cols-3 gap-md border-t border-outline-variant pt-xl">
+<div class="text-center border-r border-outline-variant">
+<p class="text-label-sm font-label-sm text-outline mb-1">Accuracy</p>
+<p class="text-headline-md font-headline-md text-secondary">90%</p>
+</div>
+<div class="text-center border-r border-outline-variant">
+<p class="text-label-sm font-label-sm text-outline mb-1">Time Spent</p>
+<p class="text-headline-md font-headline-md text-on-surface">12:45</p>
+</div>
+<div class="text-center">
+<p class="text-label-sm font-label-sm text-outline mb-1">Global Rank</p>
+<p class="text-headline-md font-headline-md text-on-surface">Top 5%</p>
+</div>
+</div>
+</div>
+<!-- AI Quick Actions Card -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<!-- AI CTA -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-lg shadow-sm flex-1 flex flex-col">
+<div class="flex items-start justify-between mb-md">
+<div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<span class="bg-white/20 px-sm py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter">AI Powered</span>
+</div>
+<h4 class="text-headline-md font-headline-md font-bold mb-xs leading-tight">Master your gaps.</h4>
+<p class="text-body-md font-body-md opacity-90 mb-lg">We've identified 2 key areas where you struggled. Let's fix them now.</p>
+<button class="mt-auto w-full py-md bg-white text-primary font-bold rounded-lg hover:bg-opacity-90 transition-all flex items-center justify-center gap-sm shadow-md">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+                            Generate Flashcards from Mistakes
+                        </button>
+</div>
+<!-- Secondary Actions -->
+<div class="flex flex-col gap-sm">
+<button class="w-full py-md bg-surface-container-highest text-on-surface font-bold rounded-lg hover:bg-surface-variant transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+                            Retry Quiz
+                        </button>
+<button class="w-full py-md border-2 border-outline-variant text-on-surface font-bold rounded-lg hover:bg-surface-container-low transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                            Share Achievement
+                        </button>
+</div>
+</div>
+</div>
+<!-- Review Section -->
+<div class="space-y-lg">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md font-headline-md">Review Answers</h3>
+<div class="flex items-center gap-sm">
+<span class="flex items-center gap-1 text-label-md text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-secondary"></span> Correct
+                        </span>
+<span class="flex items-center gap-1 text-label-md text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-error"></span> Incorrect
+                        </span>
+</div>
+</div>
+<!-- Answer List -->
+<div class="space-y-md">
+<!-- Correct Answer Item -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-lg flex items-start gap-lg">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" data-icon="check">check</span>
+</div>
+<div class="flex-1">
+<p class="text-body-lg font-semibold mb-md">1. Which organelle is responsible for ATP production through aerobic respiration?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<div class="p-md rounded-lg border-2 border-secondary bg-secondary-container/10 flex items-center justify-between">
+<span class="text-body-md font-medium text-secondary">Mitochondria</span>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="p-md rounded-lg border border-outline-variant opacity-60">
+<span class="text-body-md text-on-surface-variant">Chloroplast</span>
+</div>
+<div class="p-md rounded-lg border border-outline-variant opacity-60">
+<span class="text-body-md text-on-surface-variant">Golgi Apparatus</span>
+</div>
+<div class="p-md rounded-lg border border-outline-variant opacity-60">
+<span class="text-body-md text-on-surface-variant">Lysosome</span>
+</div>
+</div>
+<div class="mt-md p-md bg-surface-container rounded-lg flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5" data-icon="info">info</span>
+<p class="text-label-md text-on-surface-variant">Mitochondria are often called the powerhouses of the cell. They use oxygen to convert chemical energy from food into ATP.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Incorrect Answer Item -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-lg flex items-start gap-lg">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-error-container text-sm" data-icon="close">close</span>
+</div>
+<div class="flex-1">
+<p class="text-body-lg font-semibold mb-md">2. What is the main structural component of the plant cell wall?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<div class="p-md rounded-lg border-2 border-error bg-error-container/10 flex items-center justify-between">
+<span class="text-body-md font-medium text-error">Starch</span>
+<span class="material-symbols-outlined text-error" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<div class="p-md rounded-lg border-2 border-secondary bg-secondary-container/10 flex items-center justify-between">
+<span class="text-body-md font-medium text-secondary">Cellulose</span>
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="p-md rounded-lg border border-outline-variant opacity-60">
+<span class="text-body-md text-on-surface-variant">Chitin</span>
+</div>
+<div class="p-md rounded-lg border border-outline-variant opacity-60">
+<span class="text-body-md text-on-surface-variant">Peptidoglycan</span>
+</div>
+</div>
+<div class="mt-md flex gap-md">
+<button class="text-primary text-label-md font-bold hover:underline flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="auto_fix">auto_fix</span>
+                                        Explain why I was wrong
+                                    </button>
+<button class="text-primary text-label-md font-bold hover:underline flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                        Add to "Tough Concepts" deck
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Collapsed Items Indicator -->
+<button class="w-full py-md bg-surface-container flex items-center justify-center gap-sm text-label-md font-bold text-on-surface-variant hover:text-primary transition-colors rounded-xl border border-dashed border-outline-variant">
+                        Show 18 more answers
+                        <span class="material-symbols-outlined" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest flex items-center justify-around h-16 shadow-[0_-1px_10px_rgba(0,0,0,0.05)] z-50">
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Dash</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="quiz" style="font-variation-settings: 'FILL' 1;">quiz</span>
+<span class="text-[10px] font-bold">Quiz</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-bold">AI</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="text-[10px] font-bold">Cards</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple Confetti Animation
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 4;
+                this.color = ['#2563eb', '#6bff8f', '#004ac6', '#ffb95f'][Math.floor(Math.random() * 4)];
+                this.speed = Math.random() * 3 + 2;
+                this.angle = Math.random() * 360;
+                this.rotation = Math.random() * 5;
+            }
+            update() {
+                this.y += this.speed;
+                this.angle += this.rotation;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        // Stop confetti after 5 seconds to reduce CPU
+        setTimeout(() => {
+            particles = [];
+        }, 6000);
+    </script>
+</body></html>

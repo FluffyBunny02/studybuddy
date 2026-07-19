@@ -1,0 +1,118 @@
+"use client";
+
+import Link from "next/link";
+import { useAuth } from "@/providers/auth-provider";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { BookMarked, Sparkles, Layers, GraduationCap, ArrowRight } from "lucide-react";
+
+export default function Home() {
+  const { user } = useAuth();
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 flex flex-col">
+      {/* Navbar */}
+      <header className="h-16 px-6 border-b border-border bg-card/50 glass-panel backdrop-blur-md sticky top-0 flex items-center justify-between z-10">
+        <div className="flex items-center gap-2 font-black text-lg text-primary">
+          <BookMarked className="h-6 w-6" />
+          <span>StudyBuddy</span>
+        </div>
+        <div className="flex items-center gap-4">
+          {user ? (
+            <Link href="/">
+              <Button size="sm">Go to Dashboard</Button>
+            </Link>
+          ) : (
+            <>
+              <Link href="/login">
+                <Button variant="ghost" size="sm">Sign In</Button>
+              </Link>
+              <Link href="/register">
+                <Button size="sm">Get Started</Button>
+              </Link>
+            </>
+          )}
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <main className="flex-1 flex flex-col items-center justify-center p-6 md:p-24 text-center max-w-5xl mx-auto gap-8">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-primary animate-pulse">
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>Next-Generation Learning</span>
+        </div>
+        
+        <h1 className="text-4xl md:text-6xl font-black tracking-tight text-foreground max-w-3xl leading-[1.15]">
+          Supercharge Your Studies with the Power of <span className="bg-gradient-to-r from-primary to-indigo-400 bg-clip-text text-transparent">AI Collaboration</span>
+        </h1>
+        
+        <p className="text-lg text-muted-foreground max-w-2xl">
+          Upload lectures, generate interactive flashcards, create instant practice quizzes, and study together with your personal AI learning companion.
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-4 mt-2">
+          {user ? (
+            <Link href="/">
+              <Button size="lg" className="px-8">
+                Enter Workspace
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          ) : (
+            <>
+              <Link href="/register">
+                <Button size="lg" className="px-8">
+                  Create Free Account
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+              <Link href="/login">
+                <Button variant="outline" size="lg" className="px-8">
+                  Sign In
+                </Button>
+              </Link>
+            </>
+          )}
+        </div>
+
+        {/* Feature Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-16 text-left">
+          <Card className="p-6 flex flex-col gap-3" hoverEffect>
+            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <h3 className="text-base font-extrabold text-foreground">AI Workspaces</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Interact directly with smart summaries, translate concepts, and extract reference tags from your course slides.
+            </p>
+          </Card>
+
+          <Card className="p-6 flex flex-col gap-3" hoverEffect>
+            <div className="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+              <Layers className="h-5 w-5" />
+            </div>
+            <h3 className="text-base font-extrabold text-foreground">Smart Flashcards</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Auto-generate spaced repetition card piles to lock in complex vocabulary, engineering definitions, and historical dates.
+            </p>
+          </Card>
+
+          <Card className="p-6 flex flex-col gap-3" hoverEffect>
+            <div className="h-10 w-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500">
+              <GraduationCap className="h-5 w-5" />
+            </div>
+            <h3 className="text-base font-extrabold text-foreground">Interactive Quizzes</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Test your retention on demand with customized questions matching your syllabus. Track improvement over time.
+            </p>
+          </Card>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="py-8 text-center text-xs text-muted-foreground border-t border-border mt-auto">
+        &copy; {new Date().getFullYear()} StudyBuddy AI Learning Platform. All rights reserved.
+      </footer>
+    </div>
+  );
+}

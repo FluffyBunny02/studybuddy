@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy | Academic Dashboard</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Lucide Icons (via CDN for micro-interactions) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d3e4fe;
+            border-radius: 10px;
+        }
+        /* Elevation Level 1 */
+        .elevation-1 {
+            shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<!-- Shared Components Logic & Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-tint": "#0053db",
+                    "inverse-primary": "#b4c5ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "tertiary-container": "#996100",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#6bff8f",
+                    "inverse-surface": "#213145",
+                    "secondary": "#006e2f",
+                    "surface-container-high": "#dce9ff",
+                    "background": "#f8f9ff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-tertiary-container": "#ffeedd",
+                    "surface-variant": "#d3e4fe",
+                    "primary-container": "#2563eb",
+                    "on-surface": "#0b1c30",
+                    "on-background": "#0b1c30",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-surface-variant": "#434655",
+                    "on-primary-container": "#eeefff",
+                    "on-secondary-container": "#007432",
+                    "on-secondary-fixed-variant": "#005321",
+                    "primary-fixed": "#dbe1ff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#784b00",
+                    "surface": "#f8f9ff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#4ae176",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "primary": "#004ac6",
+                    "secondary-fixed": "#6bff8f",
+                    "surface-container": "#e5eeff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "outline-variant": "#c3c6d7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-secondary-fixed": "#002109",
+                    "outline": "#737686"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "xs": "4px",
+                    "unit": "4px",
+                    "max-width": "1440px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest shadow-sm p-md z-50">
+<div class="mb-xl px-sm">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">StudyBuddy</h1>
+<p class="text-label-sm text-on-surface-variant">AI Study Companion</p>
+</div>
+<nav class="flex-1 space-y-xs overflow-y-auto custom-scrollbar">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold transition-transform active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="text-label-md font-label-md">Library</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+<span class="text-label-md font-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-label-md font-label-md">AI Workspace</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="text-label-md font-label-md">Flashcards</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="text-label-md font-label-md">Quiz</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-md font-label-md">Planner</span>
+</a>
+</nav>
+<div class="mt-auto pt-md space-y-xs">
+<button class="w-full bg-primary text-on-primary py-md rounded-xl font-bold flex items-center justify-center gap-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                New Study Session
+            </button>
+<div class="pt-md border-t border-outline-variant mt-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="text-label-md font-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<div class="flex items-center gap-md px-md py-sm mt-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a university student with a warm smile, wearing a casual navy blue sweater. The background is a soft-focus academic library with hints of mahogany shelves and leather-bound books. The lighting is bright and scholarly, fitting a premium academic light-mode dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmM_sIXqEyktNZISqZEwslckIxxMdQnWCmiTGgiTnrYowKBoZ46gbMIsFMWDmBhS9KQymSHonUB8AlC6w7X6lQjEk7fRJTqLZSkAUVzCQn_-YPi90UUzm9V1SNpR0ngffWyHQywlH1ev_f7M61S-Btt4vbmgI4H4ZYQYiaUCIjOmEZHQLYT0k1EXWNBn9InYAV9CRY0U3gAn0UfQPkR8ZtWZyrUh6VO3ww77H0j9KNia-gdJpvr7xAgRosAr-s17BNHzI74iSyi9g"/>
+</div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-on-surface">Alex Chen</span>
+<span class="text-label-sm text-on-surface-variant">Premium Student</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar (Shared Component) -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg md:pl-[304px]">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Search your library, notes, or AI... (Cmd + K)" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="hidden md:block text-right mr-2">
+<p class="text-label-md font-bold">Today</p>
+<p class="text-label-sm text-on-surface-variant">Oct 24, 2023</p>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] p-md md:p-lg min-h-screen">
+<div class="max-w-[1440px] mx-auto space-y-lg">
+<!-- Welcome Banner -->
+<section class="relative overflow-hidden rounded-xl h-48 md:h-64 flex items-center px-lg md:px-xl shadow-sm">
+
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent -z-10"></div>
+<div class="space-y-sm z-10">
+<h2 class="text-display-lg font-display-lg text-primary">Welcome Back, Alex!</h2>
+<p class="text-body-lg text-on-surface-variant max-w-md">Ready to master Macroeconomics today? You've already completed 40% of your weekly goals.</p>
+<div class="inline-flex items-center gap-xs px-md py-sm bg-white/60 backdrop-blur rounded-full border border-white/40 shadow-sm mt-md">
+<span class="text-xl">🔥</span>
+<span class="text-label-md font-bold text-primary">15 Day Study Streak</span>
+</div>
+</div>
+<div class="absolute right-0 bottom-0 opacity-20 md:opacity-100 p-lg hidden lg:block">
+<img class="w-64 h-64 object-contain drop-shadow-2xl" data-alt="A stylized 3D rendered academic icon set featuring a floating graduation cap, a glowing lightbulb representing AI insights, and a stack of semi-transparent books. The style is clean, isometric, and minimal with soft blue and emerald green accents, matching a professional study companion interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpBMNhAjGLqB6jGLm9wCY182PmGkAdF-4C3MNaIwQwMgk_OyDygV9xpNAci8GSae5zBtfOXyeyxms0FxoldNEL-Lo_Qi98skoa1cZCpeADzf7ANQLwX_OMezfmFePcR8R5SvmRX50644gYz4SiXmfNZxDJqiLSmLNQt20kem_KjOd1HyL3mEFl6T-CC-_Z7tEKMFTYL2rtLYorSqXB8kIJF8ViWq5xto-9_2K1JpfuWiURe-GZ2MhXWJLu82q0_dfvKhNPzSOkEIQ"/>
+</div>
+</section>
+<!-- Dashboard Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Today's Progress -->
+<div class="md:col-span-4 bg-white rounded-xl p-lg shadow-sm flex flex-col items-center justify-center space-y-md border border-surface-variant">
+<div class="flex items-center justify-between w-full mb-2">
+<h3 class="text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Today's Progress</h3>
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+<div class="relative w-40 h-40">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary transition-all duration-1000 ease-out" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="132" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg font-headline-lg">70%</span>
+<span class="text-label-sm text-on-surface-variant">3.5 / 5 hrs</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md w-full pt-md border-t border-outline-variant">
+<div class="text-center">
+<p class="text-label-sm text-on-surface-variant">Completed</p>
+<p class="text-label-md font-bold">12 Tasks</p>
+</div>
+<div class="text-center">
+<p class="text-label-sm text-on-surface-variant">Focus Score</p>
+<p class="text-label-md font-bold">88/100</p>
+</div>
+</div>
+</div>
+<!-- Upcoming Exams -->
+<div class="md:col-span-5 bg-white rounded-xl p-lg shadow-sm border border-surface-variant overflow-hidden">
+<div class="flex items-center justify-between mb-md">
+<h3 class="text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Upcoming Exams</h3>
+<button class="text-primary text-label-sm font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-sm">
+<!-- Exam Item -->
+<div class="flex items-center gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors group">
+<div class="w-12 h-12 bg-primary-container/10 flex items-center justify-center rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex-1">
+<h4 class="text-body-md font-bold">Macroeconomics Final</h4>
+<p class="text-label-sm text-on-surface-variant">In 3 days • 2:00 PM</p>
+</div>
+<div class="text-right">
+<span class="px-sm py-xs bg-error-container text-on-error-container text-[10px] font-bold rounded-full">URGENT</span>
+</div>
+</div>
+<!-- Exam Item -->
+<div class="flex items-center gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors group">
+<div class="w-12 h-12 bg-tertiary-fixed/30 flex items-center justify-center rounded-xl text-tertiary group-hover:bg-tertiary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1">
+<h4 class="text-body-md font-bold">Intro to AI Ethics</h4>
+<p class="text-label-sm text-on-surface-variant">Oct 28 • 10:00 AM</p>
+</div>
+<div class="text-right">
+<span class="px-sm py-xs bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full">PLANNING</span>
+</div>
+</div>
+<!-- Exam Item -->
+<div class="flex items-center gap-md p-sm hover:bg-surface-container-low rounded-lg transition-colors group">
+<div class="w-12 h-12 bg-secondary-container/20 flex items-center justify-center rounded-xl text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<div class="flex-1">
+<h4 class="text-body-md font-bold">Modern World History</h4>
+<p class="text-label-sm text-on-surface-variant">Nov 2 • 9:00 AM</p>
+</div>
+<div class="text-right">
+<span class="px-sm py-xs bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full">QUEUED</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions & Insights -->
+<div class="md:col-span-3 flex flex-col gap-lg">
+<div class="bg-primary p-lg rounded-xl shadow-sm text-white space-y-md">
+<h3 class="text-label-md font-bold uppercase tracking-wider opacity-80">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-sm">
+<button class="bg-white/20 hover:bg-white/30 p-md rounded-xl flex flex-col items-center gap-xs transition-colors border border-white/10">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="text-label-sm">Upload</span>
+</button>
+<button class="bg-white/20 hover:bg-white/30 p-md rounded-xl flex flex-col items-center gap-xs transition-colors border border-white/10">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="text-label-sm">New Quiz</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-high p-lg rounded-xl shadow-sm border border-outline-variant/30 flex-1 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-sm mb-sm text-primary">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="text-label-md font-bold">AI Insight</h3>
+</div>
+<p class="text-body-md font-medium text-on-surface mb-md italic">"You tend to retain 20% more info when reviewing Flashcards between 8 AM - 10 AM."</p>
+<button class="text-primary text-label-sm font-bold flex items-center gap-xs hover:gap-md transition-all">
+                                Schedule morning session <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Subdued decorative pattern -->
+<div class="absolute -right-4 -bottom-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" data-icon="psychology">psychology</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Analytics Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Study Time Chart -->
+<div class="bg-white rounded-xl p-lg shadow-sm border border-surface-variant">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Study Time</h3>
+<p class="text-label-sm text-on-surface-variant">Engagement levels over the last 7 days</p>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg text-label-sm px-md py-sm focus:ring-1 focus:ring-primary outline-none">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<!-- Chart Placeholder with styling -->
+<div class="h-64 flex items-end justify-between gap-sm pt-md relative">
+<!-- Simulated Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-dashed border-outline-variant/30 w-full h-px"></div>
+<div class="border-t border-dashed border-outline-variant/30 w-full h-px"></div>
+<div class="border-t border-dashed border-outline-variant/30 w-full h-px"></div>
+<div class="border-t border-dashed border-outline-variant/30 w-full h-px"></div>
+</div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/40 rounded-t-lg transition-all h-[40%] group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">2.4h</div>
+</div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/40 rounded-t-lg transition-all h-[65%] group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">4.1h</div>
+</div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/40 rounded-t-lg transition-all h-[85%] group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">5.8h</div>
+</div>
+<div class="flex-1 bg-primary hover:bg-primary/90 rounded-t-lg transition-all h-[95%] group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">6.2h</div>
+</div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/40 rounded-t-lg transition-all h-[55%] group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">3.5h</div>
+</div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/40 rounded-t-lg transition-all h-[30%] group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">1.8h</div>
+</div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/40 rounded-t-lg transition-all h-[45%] group relative">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity">2.9h</div>
+</div>
+</div>
+<div class="flex justify-between mt-md px-1">
+<span class="text-label-sm text-on-surface-variant">Mon</span>
+<span class="text-label-sm text-on-surface-variant">Tue</span>
+<span class="text-label-sm text-on-surface-variant">Wed</span>
+<span class="text-label-sm font-bold text-primary">Thu</span>
+<span class="text-label-sm text-on-surface-variant">Fri</span>
+<span class="text-label-sm text-on-surface-variant">Sat</span>
+<span class="text-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+<!-- Weekly Activity -->
+<div class="bg-white rounded-xl p-lg shadow-sm border border-surface-variant">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Learning Velocity</h3>
+<p class="text-label-sm text-on-surface-variant">New concepts mastered vs. target</p>
+</div>
+<div class="flex gap-md">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] text-on-surface-variant font-bold">ACTUAL</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-[10px] text-on-surface-variant font-bold">TARGET</span>
+</div>
+</div>
+</div>
+<div class="space-y-lg pt-md">
+<!-- Skill Progress Item -->
+<div class="space-y-xs">
+<div class="flex justify-between text-label-sm">
+<span class="font-bold">Quantitative Analysis</span>
+<span class="text-on-surface-variant">18/20 mastered</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-surface-tint h-full w-[90%] rounded-full"></div>
+</div>
+</div>
+<!-- Skill Progress Item -->
+<div class="space-y-xs">
+<div class="flex justify-between text-label-sm">
+<span class="font-bold">Economic Theory</span>
+<span class="text-on-surface-variant">42/50 mastered</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-surface-tint h-full w-[84%] rounded-full"></div>
+</div>
+</div>
+<!-- Skill Progress Item -->
+<div class="space-y-xs">
+<div class="flex justify-between text-label-sm">
+<span class="font-bold">Political Science</span>
+<span class="text-on-surface-variant">12/30 mastered</span>
+</div>
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-surface-tint h-full w-[40%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Continue Studying Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md font-headline-md text-on-surface">Continue Studying</h3>
+<button class="text-primary text-label-md font-bold hover:underline flex items-center gap-xs">
+                        All Files <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- File Card -->
+<div class="group bg-white rounded-xl p-md shadow-sm border border-surface-variant hover:border-primary transition-all cursor-pointer">
+<div class="relative w-full h-40 rounded-lg overflow-hidden mb-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean top-down view of a textbook chapter on Macroeconomics, showing highlight marks and neatly written sticky notes. The lighting is bright and clear, reflecting a high-quality scanned document in a premium academic dashboard interface. Colors are neutral with blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxOizt7simbs126og4-trK9pXSazHeUgx21dpxxG5n7N37xynTXaeyZEIlN2p5uBfelS2rzlshBvwZ1YhG0m-esn_rSd2OsBaM6veuFddVNZlH5_m957uGwPWDberMeDhFtI5MAx3-PwmDiFmm5h8gxFqZ2Yd-_K4Jp1DlKEqlGs8EjgBqxyQfkFlSv0DIWvKXRFqkjMQYRwjNSQdrIA8vxkwvuXCcygy1HUzSy86AKZ5-pzOcRDiyu1HBumKe8TCdTlas0nszUQs"/>
+<div class="absolute top-2 right-2 px-sm py-xs bg-primary/90 text-white text-[10px] font-bold rounded-lg backdrop-blur">PDF</div>
+</div>
+<h4 class="text-body-md font-bold truncate">Intro to Macroeconomics - Ch 4</h4>
+<p class="text-label-sm text-on-surface-variant">Modified 2 hours ago</p>
+</div>
+<!-- File Card -->
+<div class="group bg-white rounded-xl p-md shadow-sm border border-surface-variant hover:border-primary transition-all cursor-pointer">
+<div class="relative w-full h-40 rounded-lg overflow-hidden mb-md bg-secondary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[48px]" data-icon="description">description</span>
+<div class="absolute top-2 right-2 px-sm py-xs bg-secondary/90 text-white text-[10px] font-bold rounded-lg backdrop-blur">DOCX</div>
+</div>
+<h4 class="text-body-md font-bold truncate">Political Theory Essay - Draft</h4>
+<p class="text-label-sm text-on-surface-variant">Modified yesterday</p>
+</div>
+<!-- File Card -->
+<div class="group bg-white rounded-xl p-md shadow-sm border border-surface-variant hover:border-primary transition-all cursor-pointer">
+<div class="relative w-full h-40 rounded-lg overflow-hidden mb-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A brightly lit digital workspace showing a complex diagram of an Artificial Intelligence neural network. The design is modern, using thin glowing lines and dots on a white background, suggesting a course on machine learning foundations. Minimalist aesthetic with primary blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvG7_uTRf839qGSKHOYePRIPbX55dHAn9MXoZrjcH8thd2CbsTwElQUtHI2m5ogc1J-9ibSUUl8F3ENTYx2o7uKwaefgf_oUV7dEG9b2ujs9YDyuRpepDXasUx9b6TXY49ZBAM9RYBPWjnPtyvlvA3COcgY9xiJPwmqPbqitbcZDhG9lRPa7km-sLMWVs2C3pLzGGqA_gqYFsH7laAjXgZYR8vv1SBKpJZ6eEYMYGvei3iSNDG-upG5Z_5YU6PAFLAze2v_mwI7gg"/>
+<div class="absolute top-2 right-2 px-sm py-xs bg-tertiary/90 text-white text-[10px] font-bold rounded-lg backdrop-blur">AI GEN</div>
+</div>
+<h4 class="text-body-md font-bold truncate">AI Ethics Flashcards - Set 2</h4>
+<p class="text-label-sm text-on-surface-variant">Modified 3 days ago</p>
+</div>
+<!-- File Card -->
+<div class="group bg-white rounded-xl p-md shadow-sm border border-surface-variant hover:border-primary transition-all cursor-pointer">
+<div class="relative w-full h-40 rounded-lg overflow-hidden mb-md bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[48px]" data-icon="play_circle">play_circle</span>
+<div class="absolute top-2 right-2 px-sm py-xs bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-lg backdrop-blur">MP4</div>
+</div>
+<h4 class="text-body-md font-bold truncate">Lecture: Supply &amp; Demand Curve</h4>
+<p class="text-label-sm text-on-surface-variant">Modified 4 days ago</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile Bottom Navigation (Shared Component Responsive Logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50 flex items-center justify-around px-md">
+<a class="flex flex-col items-center gap-xs text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="text-[10px] font-medium">Library</span>
+</a>
+<button class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center -translate-y-4 shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-medium">AI</span>
+</a>
+<a class="flex flex-col items-center gap-xs text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        // Initialize Lucide icons if any were used beyond Material Symbols
+        lucide.createIcons();
+
+        // Simple animation for the progress ring on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const circles = document.querySelectorAll('circle[stroke-dasharray="440"]');
+            circles.forEach(circle => {
+                circle.style.strokeDashoffset = "440";
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = "132"; // 70% of 440
+                }, 500);
+            });
+        });
+        
+        // Keyboard Shortcut listener (Cmd + K for focus)
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+    </script>
+</body></html>

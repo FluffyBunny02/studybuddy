@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .settings-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "tertiary-container": "#996100",
+                      "surface-bright": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed-variant": "#005321",
+                      "on-tertiary-fixed": "#2a1700",
+                      "error": "#ba1a1a",
+                      "primary-container": "#2563eb",
+                      "error-container": "#ffdad6",
+                      "primary": "#004ac6",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-primary-fixed": "#00174b",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#784b00",
+                      "on-primary-container": "#eeefff",
+                      "secondary-fixed-dim": "#4ae176",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-container": "#ffeedd",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary": "#006e2f",
+                      "outline-variant": "#c3c6d7",
+                      "on-secondary-container": "#007432",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed": "#002109",
+                      "background": "#f8f9ff",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-surface-variant": "#434655",
+                      "outline": "#737686",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-fixed": "#6bff8f",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-tint": "#0053db",
+                      "inverse-surface": "#213145",
+                      "surface-variant": "#d3e4fe",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-dim": "#cbdbf5",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "secondary-container": "#6bff8f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "unit": "4px",
+                      "margin-desktop": "48px",
+                      "max-width": "1440px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar (Shared Component) -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:border-r dark:border-outline-variant p-md overflow-y-auto z-50">
+<div class="mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">StudyBuddy</h1>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="text-label-md font-label-md">Library</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-md font-label-md">AI Workspace</span>
+</a>
+<div class="h-px bg-outline-variant my-md opacity-50"></div>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<div class="mt-auto pt-md">
+<div class="p-md bg-surface-container-high rounded-xl">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-xs">Storage Used</p>
+<div class="h-2 w-full bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<p class="text-[11px] mt-xs text-on-surface-variant">7.5 GB of 10 GB</p>
+</div>
+</div>
+</aside>
+<!-- Top AppBar (Shared Component) -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg md:pl-[304px] w-full">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-md focus:ring-2 focus:ring-primary/20" placeholder="Search settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a diverse young university student smiling warmly, set against a blurred academic library background. The lighting is soft and natural, emphasizing a high-end academic lifestyle aesthetic with clean lines and a premium light-mode feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxbhm0uZjJbTmOTvnunXrpoLqEfdf-SlTRYauFNsV2bZM_PMvC36WKd6IRM2D2aANC3vBqTaHKS_OIJGdXCUp0iM86rNQ4IRUoo9m13QcfrZ0INYuBJOpVaIbiATkdBbKeqFfSQMJXSlzqtV2CuSOSycCEhMbr9fd-dlGDgmtuTfhoRLkGoOYEkmGoWVnSLxcOlQLl74z8ruklEsUkVm12ED6Diqp7CRz9xxp5_H4EEd-V1WtwnoiMKK8O5OT2cl7w60uREurQ7Yg"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:pl-[280px] min-h-screen pb-xl">
+<div class="max-w-[1200px] mx-auto px-lg pt-lg">
+<header class="mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Settings</h2>
+<p class="text-body-md text-on-surface-variant">Manage your account preferences, appearance, and AI integrations.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Settings Tabs Navigation -->
+<nav class="lg:col-span-3 space-y-sm">
+<button class="tab-btn w-full flex items-center gap-md px-md py-3 bg-white shadow-sm border-l-4 border-primary text-primary font-bold rounded-r-lg transition-all" data-tab="account">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md">Account</span>
+</button>
+<button class="tab-btn w-full flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" data-tab="appearance">
+<span class="material-symbols-outlined">palette</span>
+<span class="text-label-md">Appearance</span>
+</button>
+<button class="tab-btn w-full flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" data-tab="notifications">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="text-label-md">Notifications</span>
+</button>
+<button class="tab-btn w-full flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" data-tab="ai">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-label-md">AI Preferences</span>
+</button>
+<button class="tab-btn w-full flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" data-tab="storage">
+<span class="material-symbols-outlined">database</span>
+<span class="text-label-md">Storage &amp; Data</span>
+</button>
+</nav>
+<!-- Settings Content Area -->
+<div class="lg:col-span-9 space-y-lg">
+<!-- Account Section -->
+<section class="settings-content active bg-white rounded-xl shadow-sm p-lg border border-outline-variant/30" id="account-section">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Account Information</h3>
+<p class="text-body-md text-on-surface-variant">Update your personal details and security settings.</p>
+</div>
+<button class="px-xl py-2 bg-primary text-on-primary rounded-full font-label-md hover:shadow-lg transition-all">Save Changes</button>
+</div>
+<div class="space-y-lg">
+<div class="flex flex-col md:flex-row gap-lg">
+<div class="flex-1 space-y-xs">
+<label class="text-label-md text-on-surface font-semibold">Full Name</label>
+<input class="w-full px-md py-2 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="text" value="Alex Rivera"/>
+</div>
+<div class="flex-1 space-y-xs">
+<label class="text-label-md text-on-surface font-semibold">Email Address</label>
+<input class="w-full px-md py-2 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="email" value="alex.rivera@university.edu"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="text-label-md text-on-surface font-semibold">Bio</label>
+<textarea class="w-full px-md py-2 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" rows="3">Graduate student focusing on Artificial Intelligence and Cognitive Science. Avid reader and marathon runner.</textarea>
+</div>
+<div class="pt-lg border-t border-outline-variant/50">
+<h4 class="text-label-md font-bold text-on-surface mb-md">Password &amp; Security</h4>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<p class="text-label-md font-bold">Two-Factor Authentication</p>
+<p class="text-label-sm text-on-surface-variant">Keep your account secure with 2FA.</p>
+</div>
+</div>
+<button class="text-primary font-bold text-label-md">Enabled</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Appearance Section (Implicitly shown via JS) -->
+<section class="settings-content hidden bg-white rounded-xl shadow-sm p-lg border border-outline-variant/30" id="appearance-section">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-md">Appearance</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="cursor-pointer border-2 border-primary rounded-xl p-md bg-white hover:shadow-md transition-all">
+<div class="aspect-video bg-surface-container rounded-lg mb-md flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">light_mode</span>
+</div>
+<p class="text-label-md font-bold text-center">Light Mode</p>
+</div>
+<div class="cursor-pointer border-2 border-transparent hover:border-outline rounded-xl p-md bg-inverse-surface hover:shadow-md transition-all">
+<div class="aspect-video bg-on-surface-variant/20 rounded-lg mb-md flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">dark_mode</span>
+</div>
+<p class="text-label-md font-bold text-white text-center">Dark Mode</p>
+</div>
+</div>
+<div class="mt-xl space-y-md">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-label-md font-bold">Reduced Motion</p>
+<p class="text-body-md text-on-surface-variant">Minimize UI animations during study sessions.</p>
+</div>
+<div class="w-12 h-6 bg-outline-variant rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-all"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-label-md font-bold">High Contrast</p>
+<p class="text-body-md text-on-surface-variant">Enhance visibility for text and UI elements.</p>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full transition-all"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Preferences -->
+<section class="settings-content hidden space-y-lg" id="ai-section">
+<div class="bg-white rounded-xl shadow-sm p-lg border border-outline-variant/30">
+<div class="flex items-start gap-md mb-lg">
+<div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">AI Study Companion</h3>
+<p class="text-body-md text-on-surface-variant">Configure how the AI interacts with your materials.</p>
+</div>
+</div>
+<div class="space-y-lg">
+<div class="space-y-sm">
+<label class="text-label-md font-bold">AI Assistance Level</label>
+<div class="grid grid-cols-3 gap-md">
+<button class="p-md border border-outline-variant rounded-xl text-center hover:bg-surface-container transition-all">
+<p class="text-label-md font-bold">Passive</p>
+<p class="text-[11px] text-on-surface-variant">Only on request</p>
+</button>
+<button class="p-md border-2 border-primary bg-primary-container/10 rounded-xl text-center">
+<p class="text-label-md font-bold text-primary">Balanced</p>
+<p class="text-[11px] text-primary">Proactive hints</p>
+</button>
+<button class="p-md border border-outline-variant rounded-xl text-center hover:bg-surface-container transition-all">
+<p class="text-label-md font-bold">Intense</p>
+<p class="text-[11px] text-on-surface-variant">Real-time coaching</p>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-xl">
+<div>
+<p class="text-label-md font-bold">Automated Flashcards</p>
+<p class="text-body-md text-on-surface-variant">Generate quiz items while reading PDFs.</p>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Storage & Data Section -->
+<section class="settings-content hidden bg-white rounded-xl shadow-sm p-lg border border-outline-variant/30" id="storage-section">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Storage Management</h3>
+<p class="text-body-md text-on-surface-variant">Manage your study library and cloud sync settings.</p>
+</div>
+</div>
+<div class="relative w-full h-4 bg-surface-container-highest rounded-full overflow-hidden flex mb-xl">
+<div class="h-full bg-primary w-[45%]" title="PDFs"></div>
+<div class="h-full bg-secondary w-[20%]" title="Audio"></div>
+<div class="h-full bg-tertiary w-[10%]" title="Notes"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<div class="p-md bg-surface-container-low rounded-xl text-center">
+<p class="text-headline-md font-bold text-on-surface">4.5 GB</p>
+<p class="text-label-sm text-on-surface-variant">Document Library</p>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl text-center">
+<p class="text-headline-md font-bold text-on-surface">2.1 GB</p>
+<p class="text-label-sm text-on-surface-variant">Lecture Recordings</p>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl text-center">
+<p class="text-headline-md font-bold text-on-surface">0.9 GB</p>
+<p class="text-label-sm text-on-surface-variant">AI Model Data</p>
+</div>
+</div>
+<button class="w-full py-3 border-2 border-error text-error font-bold rounded-xl hover:bg-error/5 transition-all">
+                            Purge Cached Analysis Data
+                        </button>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Update navigation styles
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('bg-white', 'shadow-sm', 'border-l-4', 'border-primary', 'text-primary', 'font-bold');
+                    btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                });
+                button.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+                button.classList.add('bg-white', 'shadow-sm', 'border-l-4', 'border-primary', 'text-primary', 'font-bold');
+
+                // Toggle sections
+                const target = button.getAttribute('data-tab');
+                document.querySelectorAll('.settings-content').forEach(section => {
+                    section.classList.add('hidden');
+                    section.classList.remove('active');
+                });
+                
+                const targetSection = document.getElementById(`${target}-section`);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                    targetSection.classList.add('active');
+                }
+            });
+        });
+
+        // Toggle simulation for switches
+        document.querySelectorAll('.w-12.h-6').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const dot = this.querySelector('div');
+                if (this.classList.contains('bg-primary')) {
+                    this.classList.replace('bg-primary', 'bg-outline-variant');
+                    dot.classList.replace('right-1', 'left-1');
+                } else {
+                    this.classList.replace('bg-outline-variant', 'bg-primary');
+                    dot.classList.replace('left-1', 'right-1');
+                }
+            });
+        });
+    </script>
+</body></html>

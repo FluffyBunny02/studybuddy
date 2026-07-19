@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Library - StudyBuddy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-tint": "#0053db",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary-container": "#996100",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#6bff8f",
+                        "inverse-surface": "#213145",
+                        "secondary": "#006e2f",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#ffeedd",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#2563eb",
+                        "on-surface": "#0b1c30",
+                        "on-background": "#0b1c30",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface-variant": "#434655",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-container": "#007432",
+                        "on-secondary-fixed-variant": "#005321",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#784b00",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#4ae176",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#6bff8f",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary-fixed": "#002109",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "max-width": "1440px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .card-shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); }
+        .glass-header { backdrop-filter: blur(12px); background-color: rgba(248, 249, 255, 0.8); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- SideNavBar (Desktop Only) -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:border-r dark:border-outline-variant z-50">
+<div class="flex flex-col h-full p-md overflow-y-auto">
+<div class="mb-xl flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">StudyBuddy</span>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<!-- Active Tab: Library -->
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold scale-95 duration-150 transition-transform" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="text-label-md font-label-md">Library</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="text-label-md font-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-md font-label-md">AI Workspace</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="text-label-md font-label-md">Flashcards</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="text-label-md font-label-md">Quiz</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md font-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-md font-label-md">Planner</span>
+</a>
+</nav>
+<div class="mt-auto space-y-xs border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md font-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<div class="flex items-center gap-md px-md py-md mt-sm bg-surface-container rounded-xl">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Close-up professional studio portrait of a college student with glasses smiling warmly, lit by soft natural side light. The student is wearing a stylish navy blue sweater against a clean, blurred academic library background in a high-key light mode style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaxknQ-5FZyopEU7Tc9LOlzyUBtY8PANfs8dsHCcemYzzf6o7Il1Nqq6Vp3jWOvtbps5H37uZYp9S5l2_xejEzZG9QyuwkQTQTy3QaQDURu4vyiIqSkHjaozouusWHY9ESvT3zDQIowJdiBKnGyZ29k7_AACqNg0JDSXDFV0_UEk7GAkGwqWOR1KwedKSeKy0IAygsX11PtJqOFgZbxom7j5tkuQyCi8YUpjXtomeXuRelGLad1f6TefWNU23n3Oh0hRrvZzg51Gs"/>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-on-surface">Alex Rivera</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider text-[10px]">Premium Member</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg md:pl-[304px]">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="Search your library..." type="text"/>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="md:hidden text-headline-md font-bold text-primary">StudyBuddy</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-full font-label-md transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="hidden sm:inline">New Session</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] min-h-[calc(100vh-64px)] p-md md:p-lg lg:p-xl space-y-xl max-w-[1440px]">
+<!-- Page Header & Filters -->
+<section class="space-y-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Library</h1>
+<p class="text-body-md text-on-surface-variant">Manage and organize your study materials</p>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low p-1 rounded-lg">
+<button class="p-2 bg-white shadow-sm rounded-md text-primary" id="grid-toggle">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-md transition-colors" id="list-toggle">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+</button>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="flex flex-wrap items-center gap-sm md:gap-md">
+<div class="relative min-w-[140px]">
+<select class="appearance-none w-full bg-white border border-outline-variant px-4 py-2 pr-10 rounded-xl text-label-md text-on-surface cursor-pointer hover:border-primary transition-colors outline-none focus:ring-2 focus:ring-primary/20">
+<option>Subject: All</option>
+<option>Chemistry</option>
+<option>Economics</option>
+<option>Psychology</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<div class="relative min-w-[140px]">
+<select class="appearance-none w-full bg-white border border-outline-variant px-4 py-2 pr-10 rounded-xl text-label-md text-on-surface cursor-pointer hover:border-primary transition-colors outline-none focus:ring-2 focus:ring-primary/20">
+<option>Date: Newest</option>
+<option>Date: Oldest</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<div class="relative min-w-[140px]">
+<select class="appearance-none w-full bg-white border border-outline-variant px-4 py-2 pr-10 rounded-xl text-label-md text-on-surface cursor-pointer hover:border-primary transition-colors outline-none focus:ring-2 focus:ring-primary/20">
+<option>Type: All</option>
+<option>PDFs</option>
+<option>Notes</option>
+<option>Audio</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<button class="ml-auto flex items-center gap-2 text-primary font-label-md hover:bg-primary/5 px-4 py-2 rounded-xl transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    More Filters
+                </button>
+</div>
+</section>
+<!-- Folders Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Folders</h2>
+<button class="text-primary font-label-md hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-md overflow-x-auto no-scrollbar">
+<!-- Folder Card -->
+<div class="group cursor-pointer bg-white p-md rounded-2xl card-shadow border border-transparent hover:border-primary/30 transition-all">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">folder</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Organic Chem</p>
+<p class="text-label-sm text-on-surface-variant">24 Files</p>
+</div>
+<!-- Folder Card -->
+<div class="group cursor-pointer bg-white p-md rounded-2xl card-shadow border border-transparent hover:border-primary/30 transition-all">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">folder</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Macroeconomics</p>
+<p class="text-label-sm text-on-surface-variant">12 Files</p>
+</div>
+<!-- Folder Card -->
+<div class="group cursor-pointer bg-white p-md rounded-2xl card-shadow border border-transparent hover:border-primary/30 transition-all">
+<div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center text-tertiary mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">folder</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Neural Networks</p>
+<p class="text-label-sm text-on-surface-variant">8 Files</p>
+</div>
+<!-- Folder Card -->
+<div class="group cursor-pointer bg-white p-md rounded-2xl card-shadow border border-transparent hover:border-primary/30 transition-all">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface-variant mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">folder</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Misc Research</p>
+<p class="text-label-sm text-on-surface-variant">42 Files</p>
+</div>
+</div>
+</section>
+<!-- Files Grid -->
+<section class="space-y-md pb-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent Files</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-lg">
+<!-- File Card 1 -->
+<div class="group bg-white rounded-2xl overflow-hidden card-shadow border border-transparent hover:border-primary transition-all flex flex-col h-full">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-resolution document preview of a scientific paper on molecular biology, showing clean typography, complex chemical diagrams, and structured headers. The image is rendered in a bright, modern studio light style with subtle paper texture and a clean minimalist aesthetic consistent with a premium educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx0bQvSfMKSJu54WxG-Twy5e8ApDxuDmtMVPJRWSZCVx50ecwzSWwc1nVFaycd3_DAePK8yZgt1Vi-t1-MaSiD86oHrqF-mOPryv1_AV9hqGwIZTrdJxcEII53wkqyLdv14H5ucDjDWPWWlcuNZl-SggO8DvrU5U-UkKNRgpUZMqt2ZHBl9mP-Vh-pGPhgVBPXIP1P9enLJnRY-mv5XMXRREMti1yJLJ_slNkuPukpljpNlp_b-QCyS2oBypWHjtDEZgyF0pTigfs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-sm font-bold text-on-surface">Processed</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-2 mb-xs">
+<h3 class="font-label-md text-on-surface truncate">Protein Synthesis Overview.pdf</h3>
+<button class="p-1 hover:bg-surface-variant rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex gap-2 flex-wrap mb-sm">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full uppercase tracking-wide">Biology</span>
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wide">PDF</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-md pt-md border-t border-outline-variant">
+<span class="text-label-sm text-on-surface-variant">Uploaded 2h ago</span>
+<span class="text-label-sm text-on-surface-variant">4.2 MB</span>
+</div>
+</div>
+</div>
+<!-- File Card 2 -->
+<div class="group bg-white rounded-2xl overflow-hidden card-shadow border border-transparent hover:border-primary transition-all flex flex-col h-full">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden flex items-center justify-center">
+<!-- Processing State with Shimmer -->
+<div class="absolute inset-0 bg-surface-container-highest/30 animate-pulse"></div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full border-4 border-primary/20 border-t-primary animate-spin"></div>
+<span class="text-label-md font-bold text-primary">Analyzing...</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-2 mb-xs">
+<h3 class="font-label-md text-on-surface truncate">Lecture_Notes_Macro_Week4.docx</h3>
+<button class="p-1 hover:bg-surface-variant rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex gap-2 flex-wrap mb-sm">
+<span class="px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold rounded-full uppercase tracking-wide">Economics</span>
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wide">Word</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-md pt-md border-t border-outline-variant">
+<span class="text-label-sm text-on-surface-variant">Uploaded 5m ago</span>
+<span class="text-label-sm text-on-surface-variant">120 KB</span>
+</div>
+</div>
+</div>
+<!-- File Card 3 -->
+<div class="group bg-white rounded-2xl overflow-hidden card-shadow border border-transparent hover:border-primary transition-all flex flex-col h-full">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro photograph of an architectural textbook page, showcasing detailed blue-print style illustrations and clean serif font. The lighting is warm and golden, as if from a desk lamp, creating a studious and academic mood. Modern light-mode aesthetics with high contrast and clean edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2_3UruyCRmym5niKpY8__03Z55MwsqhGx5hzYKO4peLvFtiXA_I6sKDlG0WWRii-fx1FD-QN0Ng2sUAqbWCPwPpF1HcbmAAvZdUOkZn7j4iIlTTua9NuLxITLLSC0y3MutehSAZGv6GS2SjfieWVRqmrvytOSXFoT63OUo5mMM-Q7oNO6p7sq5lFF_A2Tg0aueEY4Z8NN3jiIXRtiLZRoi1wEc9vzrw8HgoUmGfvlXkB5fhcQ6xa7M8lm_bW0TTUGWFIIEqdGiRU"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-sm font-bold text-on-surface">Processed</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-2 mb-xs">
+<h3 class="font-label-md text-on-surface truncate">Roman Architecture Vol 1.pdf</h3>
+<button class="p-1 hover:bg-surface-variant rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex gap-2 flex-wrap mb-sm">
+<span class="px-2 py-1 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase tracking-wide">History</span>
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wide">PDF</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-md pt-md border-t border-outline-variant">
+<span class="text-label-sm text-on-surface-variant">Uploaded Oct 12</span>
+<span class="text-label-sm text-on-surface-variant">15.8 MB</span>
+</div>
+</div>
+</div>
+<!-- File Card 4 -->
+<div class="group bg-white rounded-2xl overflow-hidden card-shadow border border-transparent hover:border-primary transition-all flex flex-col h-full">
+<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of a complex mathematical formula on a blackboard, rendered digitally with clean chalk-white lines against a deep dark gray surface. The aesthetic is scholarly and rigorous, using high-key studio lighting for a crisp, light-mode background effect. Professional academic UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWSBX7VuCut0xaIAx9bCT6KyuwOo1LOWdgTKBdemUp1pxm0gfVdEVPTmBu_FAjS6vuN94cJb_cMOOaVnD35oqNY-fvBGPL9bx4wEjQHk2X4ujThoetCHEnksIVf091fjzjlRELDJdy_StsD_XB078jFeN_eZtfMQLHmGyI3wQR9xdk-ur32cY6o7U5NXxnaoLASdTLZAQkwgKWuYyV4oKWXHSeShbqWU4wiwU1y0RcSqiPqWsoCaaewrZo15fgCNfzxqhdqPbouzc"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-sm font-bold text-on-surface">Processed</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-2 mb-xs">
+<h3 class="font-label-md text-on-surface truncate">Advanced Calculus Quiz 2.pdf</h3>
+<button class="p-1 hover:bg-surface-variant rounded-full transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex gap-2 flex-wrap mb-sm">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-full uppercase tracking-wide">Mathematics</span>
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wide">PDF</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-md pt-md border-t border-outline-variant">
+<span class="text-label-sm text-on-surface-variant">Uploaded Oct 11</span>
+<span class="text-label-sm text-on-surface-variant">1.1 MB</span>
+</div>
+</div>
+</div>
+<!-- Empty State / Add New Card -->
+<button class="group relative aspect-auto border-2 border-dashed border-outline-variant hover:border-primary hover:bg-primary/5 rounded-2xl p-xl flex flex-col items-center justify-center gap-md transition-all h-full min-h-[300px]">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center text-on-surface-variant group-hover:bg-primary/10 group-hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[32px]">upload_file</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-body-lg font-bold text-on-surface">Upload new file</p>
+<p class="text-label-sm text-on-surface-variant">Drag and drop or click to browse</p>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- FAB for Mobile -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        // Simple View Toggle Logic
+        const gridToggle = document.getElementById('grid-toggle');
+        const listToggle = document.getElementById('list-toggle');
+        const filesGrid = document.querySelector('.grid-cols-1.sm\\:grid-cols-2');
+
+        gridToggle.addEventListener('click', () => {
+            gridToggle.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            gridToggle.classList.remove('text-on-surface-variant');
+            listToggle.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            listToggle.classList.add('text-on-surface-variant');
+            
+            // In a real app, this would swap class layouts for the grid items
+            console.log('Switch to Grid View');
+        });
+
+        listToggle.addEventListener('click', () => {
+            listToggle.classList.add('bg-white', 'shadow-sm', 'text-primary');
+            listToggle.classList.remove('text-on-surface-variant');
+            gridToggle.classList.remove('bg-white', 'shadow-sm', 'text-primary');
+            gridToggle.classList.add('text-on-surface-variant');
+            
+            console.log('Switch to List View');
+        });
+
+        // Hover effect for side-nav items
+        const navItems = document.querySelectorAll('aside nav a');
+        navItems.forEach(item => {
+            if (!item.classList.contains('bg-primary-container')) {
+                item.addEventListener('mouseenter', () => item.style.transform = 'translateX(4px)');
+                item.addEventListener('mouseleave', () => item.style.transform = 'translateX(0)');
+            }
+        });
+    </script>
+</body></html>

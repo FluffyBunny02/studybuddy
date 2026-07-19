@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload - StudyBuddy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .drag-over {
+            border-color: #004ac6 !important;
+            background-color: #eff4ff !important;
+            transform: scale(1.01);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-tint": "#0053db",
+                      "inverse-primary": "#b4c5ff",
+                      "tertiary-fixed": "#ffddb8",
+                      "tertiary-container": "#996100",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#6bff8f",
+                      "inverse-surface": "#213145",
+                      "secondary": "#006e2f",
+                      "surface-container-high": "#dce9ff",
+                      "background": "#f8f9ff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "on-tertiary-container": "#ffeedd",
+                      "surface-variant": "#d3e4fe",
+                      "primary-container": "#2563eb",
+                      "on-surface": "#0b1c30",
+                      "on-background": "#0b1c30",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-surface-variant": "#434655",
+                      "on-primary-container": "#eeefff",
+                      "on-secondary-container": "#007432",
+                      "on-secondary-fixed-variant": "#005321",
+                      "primary-fixed": "#dbe1ff",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#784b00",
+                      "surface": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#4ae176",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "primary": "#004ac6",
+                      "secondary-fixed": "#6bff8f",
+                      "surface-container": "#e5eeff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#00174b",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#cbdbf5",
+                      "outline-variant": "#c3c6d7",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-secondary-fixed": "#002109",
+                      "outline": "#737686"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "xs": "4px",
+                      "unit": "4px",
+                      "max-width": "1440px",
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "margin-desktop": "48px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar Component -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:border-r dark:border-outline-variant p-md overflow-y-auto z-50">
+<div class="mb-xl flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-headline-md">psychology</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">StudyBuddy</h1>
+</div>
+<nav class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label-md text-label-md">Library</span>
+</a>
+<!-- Active State: Upload -->
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold scale-95 duration-150 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+<span class="font-label-md text-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">AI Workspace</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="font-label-md text-label-md">Flashcards</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-md text-label-md">Quiz</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<div class="mt-xl mb-sm px-md text-label-sm text-outline uppercase tracking-widest">Planning</div>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<div class="flex items-center gap-md px-md py-sm hover:bg-surface-variant rounded-lg transition-all cursor-pointer">
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD34sR008w3yC6cQGkuW4qnT5XdGQyavvebTwzlR_vs8grn6GP8V62ddKH4yWGXG-Y5AaTWy-iZrDWv8oOLVliMkCskiDbZKSWCd2sV5tJdBvKSuqUxxe77EX9X5ze0UTpC9O-ok6nyLy2RL7dCXaFoXQbjIVDVQ743gwS2jf7P72vZDUlfXzIGHLSlVXpHKvnztlmdfm6I-I5dvHnAd4v3m40bD4_UEZYF0p4e3DgSAZIONz1CxpORuEhA2_ZEAKchv2znyg4s6nA"/>
+<div class="flex flex-col">
+<span class="text-label-md font-bold">Alex Chen</span>
+<span class="text-xs text-outline">Premium Plan</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] min-h-screen flex flex-col">
+<!-- TopAppBar Component -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg transition-all">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative hidden sm:block w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary" placeholder="Search your library..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full ring-2 ring-transparent hover:ring-primary cursor-pointer transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLbqKXmiw8zCGu438NAvLWrVcQ6MZkCd9rECg5_nyjPZg5LmhPJ5HKXiXJASIuYO95Er7pLFc8DsWoNDYiRUToNzsKjogmpN99s5SzoHwoVp16y553HsweufsmO26bGPCUu9aWQlAomsN7vanYoAy2caBaS2bolPxyfb94UFbGW7LOiWZbwugyKC7ncUTpY-yEiOlluQ9NSUdDSsMHPPNCNZzAoxVOI_wwO9gwp-49iU6EsgDKMyBiggl97rN8-XaoifHtkEMwb84"/>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-md md:p-xl max-w-5xl mx-auto w-full flex-1">
+<!-- Page Header -->
+<div class="mb-xl">
+<h2 class="text-display-lg font-display-lg text-on-surface mb-xs">Upload Material</h2>
+<p class="text-body-lg text-on-surface-variant">Turn your study documents into interactive AI flashcards and quizzes instantly.</p>
+</div>
+<!-- Upload Area -->
+<div class="grid grid-cols-1 gap-xl">
+<!-- Bento Grid Layout Container -->
+<div class="flex flex-col gap-lg">
+<!-- Drag & Drop Zone -->
+<div class="relative group bg-surface-container-lowest border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center text-center transition-all duration-300 hover:border-primary cursor-pointer h-80 overflow-hidden shadow-sm" id="drop-zone">
+<!-- Animated Atmospheric Decoration -->
+<div class="absolute inset-0 opacity-10 pointer-events-none group-hover:opacity-20 transition-opacity">
+
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-md shadow-lg group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined !text-4xl" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-xs">Drag &amp; drop your files here</h3>
+<p class="text-on-surface-variant mb-lg max-w-sm">Support for PDF, Microsoft PowerPoint (PPTX), and Word (DOCX) files up to 50MB.</p>
+<input accept=".pdf,.docx,.pptx" class="hidden" id="file-input" multiple="" type="file"/>
+<button class="bg-primary text-on-primary px-xl py-3 rounded-full font-bold shadow-md hover:shadow-xl hover:bg-surface-tint active:scale-95 transition-all flex items-center gap-sm" onclick="document.getElementById('file-input').click()">
+<span class="material-symbols-outlined">add</span>
+                                Select Files
+                            </button>
+</div>
+</div>
+<!-- Supported Formats Bar -->
+<div class="flex flex-wrap items-center justify-center gap-md py-md bg-surface-container-low rounded-xl px-lg">
+<span class="text-label-md text-outline uppercase tracking-widest mr-md">Optimized for:</span>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container-highest rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-red-600">picture_as_pdf</span>
+<span class="font-label-md">PDF Documents</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container-highest rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-orange-500">slideshow</span>
+<span class="font-label-md">PowerPoint</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container-highest rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-blue-600">description</span>
+<span class="font-label-md">Word Files</span>
+</div>
+</div>
+<!-- In Progress Section -->
+<div class="bg-surface-container-lowest rounded-xl p-lg shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between mb-lg">
+<h4 class="text-headline-md font-headline-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">sync</span>
+                                In Progress
+                            </h4>
+<span class="text-label-md bg-primary-container/10 text-primary px-3 py-1 rounded-full">2 files uploading</span>
+</div>
+<!-- Progress List -->
+<div class="space-y-lg">
+<!-- File Item 1 -->
+<div class="group relative bg-surface-container-low rounded-lg p-md transition-all hover:bg-surface-container">
+<div class="flex items-center gap-md mb-sm">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-red-600">picture_as_pdf</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-bold text-on-surface">Bio_Lecture_04_Genetics.pdf</span>
+<span class="text-label-sm text-outline">74%</span>
+</div>
+<span class="text-xs text-on-surface-variant">12.4 MB • Processing AI analysis</span>
+</div>
+<button class="p-2 hover:bg-error-container hover:text-on-error-container rounded-full transition-colors" title="Cancel upload">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-700 ease-out" style="width: 74%"></div>
+</div>
+</div>
+<!-- File Item 2 -->
+<div class="group relative bg-surface-container-low rounded-lg p-md transition-all hover:bg-surface-container">
+<div class="flex items-center gap-md mb-sm">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-500">slideshow</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-bold text-on-surface">Psychology_Notes_Final.pptx</span>
+<span class="text-label-sm text-outline">28%</span>
+</div>
+<span class="text-xs text-on-surface-variant">8.9 MB • Uploading...</span>
+</div>
+<button class="p-2 hover:bg-error-container hover:text-on-error-container rounded-full transition-colors" title="Cancel upload">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-700 ease-out" style="width: 28%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Usage Stats / Tip Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="bg-surface-container-highest/50 rounded-xl p-lg flex items-start gap-md border border-outline-variant/20">
+<div class="bg-primary-container text-on-primary-container p-3 rounded-xl">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<h5 class="font-bold text-on-surface mb-1">Quick Tip</h5>
+<p class="text-sm text-on-surface-variant">Batch upload multiple chapters at once. StudyBuddy will automatically group them into a single coherent study guide.</p>
+</div>
+</div>
+<div class="bg-surface-container-highest/50 rounded-xl p-lg flex flex-col justify-between border border-outline-variant/20 relative overflow-hidden">
+<div class="flex items-center justify-between mb-2">
+<h5 class="font-bold text-on-surface">Storage Used</h5>
+<span class="text-label-sm font-bold">1.2 GB / 5 GB</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden mb-2">
+<div class="h-full bg-primary" style="width: 24%"></div>
+</div>
+<p class="text-xs text-on-surface-variant">You have 3.8 GB of study space remaining.</p>
+<!-- Background abstract pattern -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined !text-7xl">storage</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Subtle Footer -->
+<footer class="p-lg text-center text-on-surface-variant text-label-sm border-t border-outline-variant/10">
+            © 2024 StudyBuddy AI Companion • Powered by Advanced LLM Processing
+        </footer>
+</main>
+<!-- Floating Action Button - Contextual for Upload page? Maybe "New Session" -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<script>
+        // Simple drag and drop interaction logic
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.add('drag-over');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.remove('drag-over');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }, false);
+
+        function handleFiles(files) {
+            ([...files]).forEach(file => {
+                console.log('Uploading file:', file.name);
+                // In a real app, this would trigger an XHR upload
+            });
+        }
+
+        // Mock progress update animation
+        const progressBars = document.querySelectorAll('.bg-gradient-to-r');
+        setInterval(() => {
+            progressBars.forEach(bar => {
+                let currentWidth = parseInt(bar.style.width);
+                if (currentWidth < 100) {
+                    let newWidth = currentWidth + Math.floor(Math.random() * 2);
+                    bar.style.width = Math.min(newWidth, 100) + '%';
+                    const textLabel = bar.closest('.group').querySelector('.text-label-sm');
+                    if (textLabel) textLabel.innerText = Math.min(newWidth, 100) + '%';
+                }
+            });
+        }, 3000);
+    </script>
+</body></html>

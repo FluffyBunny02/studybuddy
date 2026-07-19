@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy | Sign In</title>
+<!-- Inter Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-tint": "#0053db",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary-container": "#996100",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#6bff8f",
+                        "inverse-surface": "#213145",
+                        "secondary": "#006e2f",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#ffeedd",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#2563eb",
+                        "on-surface": "#0b1c30",
+                        "on-background": "#0b1c30",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface-variant": "#434655",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-container": "#007432",
+                        "on-secondary-fixed-variant": "#005321",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#784b00",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#4ae176",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#6bff8f",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary-fixed": "#002109",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "max-width": "1440px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-0 m-0 overflow-x-hidden">
+<!-- Split Screen Container -->
+<main class="w-full h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Left Side: Visual Experience (Hidden on Mobile for Focus) -->
+<section class="hidden md:flex md:w-1/2 bg-primary-container relative flex-col items-center justify-center p-xl overflow-hidden">
+<!-- Atmospheric Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/10 opacity-50 z-10"></div>
+<!-- Animated Background (WebGL/Shader Mockup for premium feel) -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40" data-alt="A sophisticated 3D academic digital environment with floating translucent glass books and glowing mathematical equations. The scene is rendered in high-quality 3D with soft volumetric lighting and a primary palette of deep navy blue and vibrant azure. The atmosphere is intellectual, focused, and futuristic, representing an AI-driven learning platform." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsce2C6jci_Rr1Ke_uDT1PNW4ki6SEdn68JdSsLqoRX9arlLyLDRHZsOpj1yywuh0X_1iEDxsq1JCRZNRsZFeHD2Jl5iunAIY8ovHqh2JzWZNqpi5uTaCUAWIWZ7VnIVklqzMRx0p0_Ywr1XdvC2ZDe1QmP5PG7_atLoO9RPSl1Q0URL-uqgJsfjKhiToiumXA2LmGXJ3CBF6mkKx_GXybFaQtZvfkNwL7qhgwY27VmFcWRtqNWzEZW9Taw2NC0eK9muFUh60uUis')">
+</div>
+</div>
+<!-- Content Overlays -->
+<div class="relative z-20 text-center max-w-lg">
+<div class="mb-lg inline-flex p-md rounded-full bg-white/10 backdrop-blur-md animate-float">
+<span class="material-symbols-outlined text-white text-[64px]" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h1 class="text-on-primary-container font-headline-lg text-headline-lg mb-md">StudyBuddy</h1>
+<p class="text-on-primary-container/80 font-body-lg text-body-lg px-md">
+                    Master your subjects with AI-powered study guides, collaborative workspaces, and personalized learning paths.
+                </p>
+<!-- Floating Detail Card (Glassmorphism) -->
+<div class="mt-xl glass-card rounded-xl p-lg flex items-center gap-md text-left shadow-lg">
+<div class="h-12 w-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Smart Flashcards</p>
+<p class="text-on-surface-variant text-sm">AI generates custom decks from your notes in seconds.</p>
+</div>
+</div>
+</div>
+<!-- Footer Branding -->
+<div class="absolute bottom-xl left-xl z-20 opacity-60">
+<p class="text-white font-label-sm text-label-sm">© 2024 StudyBuddy AI Platform</p>
+</div>
+</section>
+<!-- Right Side: Login Form -->
+<section class="w-full md:w-1/2 bg-surface-container-lowest flex flex-col items-center justify-center p-md md:p-xl">
+<div class="w-full max-w-md">
+<!-- Mobile Branding (Logo only visible on small screens) -->
+<div class="md:hidden flex flex-col items-center mb-xl">
+<span class="material-symbols-outlined text-primary text-[48px] mb-xs" data-icon="psychology">psychology</span>
+<h2 class="font-headline-md text-headline-md text-primary">StudyBuddy</h2>
+</div>
+<!-- Welcome Text -->
+<div class="mb-xl text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Welcome Back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Continue your learning journey today.</p>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-md">
+<!-- Google SSO -->
+<button class="w-full flex items-center justify-center gap-md h-[48px] bg-white border border-outline-variant hover:bg-surface-container-low transition-all rounded-lg font-label-md text-on-surface shadow-sm">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNpvwQHGXYekV7RDM4oZIt7p9fl0s6q2YSnV9eEs3U5F3QUAhT3YMgemCsEqh4JxusQHd9MFiI9r7RZC2ELEI5TeW8oxMSidQkOM9fdcxhYXwhkgI_21w1Ajp2I0hWY2eyEfzJNhACwJeQJWiFaR8Oolxbetxc0BSMiTKKo9ZqtbWCG194Lr5cTC9597qpWaAsnzFJaCCucBFGaDm4M9Db3QACc31xXawAcxc7CLfiILDhKbQE7PChBmqhC1PqcG48knzr_cOyrcA"/>
+                        Sign in with Google
+                    </button>
+<!-- Institution SSO -->
+<button class="w-full flex items-center justify-center gap-md h-[48px] bg-surface-container-low text-primary hover:bg-surface-variant transition-all rounded-lg font-label-md">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+                        Institution Login (SSO)
+                    </button>
+</div>
+<!-- Divider -->
+<div class="relative my-xl flex items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="mx-md text-label-sm text-on-surface-variant font-label-sm">OR EMAIL</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Standard Form -->
+<form class="space-y-lg" onsubmit="return false;">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block ml-1" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline" data-icon="mail">mail</span>
+<input class="w-full pl-[48px] h-[48px] bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md" id="email" placeholder="name@university.edu" type="email"/>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="password">Password</label>
+<a class="text-label-sm text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline" data-icon="lock">lock</span>
+<input class="w-full pl-[48px] h-[48px] bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full h-[52px] bg-primary text-white font-label-md rounded-lg hover:bg-primary-container hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-sm">
+                        Sign In
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Links -->
+<div class="mt-xl text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Don't have an account? 
+                        <a class="text-primary font-bold hover:underline" href="#">Create account</a>
+</p>
+</div>
+<!-- Terms -->
+<div class="mt-lg pt-lg border-t border-outline-variant text-center">
+<p class="text-[11px] leading-relaxed text-outline uppercase tracking-wider">
+                        By signing in, you agree to our 
+                        <a class="underline" href="#">Terms of Service</a> &amp; 
+                        <a class="underline" href="#">Privacy Policy</a>
+</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        // Simple password toggle logic
+        const toggleBtn = document.querySelector('button[type="button"]');
+        const passInput = document.getElementById('password');
+        const visibilityIcon = toggleBtn.querySelector('.material-symbols-outlined');
+
+        toggleBtn.addEventListener('click', () => {
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                visibilityIcon.textContent = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                visibilityIcon.textContent = 'visibility';
+            }
+        });
+
+        // Add focus effects to inputs
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '#004ac6';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '#737686';
+            });
+        });
+    </script>
+</body></html>

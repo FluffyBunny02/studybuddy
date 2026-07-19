@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyBuddy | Flashcard Master</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-tint": "#0053db",
+                        "inverse-primary": "#b4c5ff",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary-container": "#996100",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#6bff8f",
+                        "inverse-surface": "#213145",
+                        "secondary": "#006e2f",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-tertiary-container": "#ffeedd",
+                        "surface-variant": "#d3e4fe",
+                        "primary-container": "#2563eb",
+                        "on-surface": "#0b1c30",
+                        "on-background": "#0b1c30",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface-variant": "#434655",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-container": "#007432",
+                        "on-secondary-fixed-variant": "#005321",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#784b00",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#4ae176",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#6bff8f",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c3c6d7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary-fixed": "#002109",
+                        "outline": "#737686"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "max-width": "1440px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        /* 3D Flip Animation */
+        .perspective-1000 { perspective: 1000px; }
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back { transform: rotateY(180deg); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none p-md overflow-y-auto z-50">
+<div class="flex items-center gap-sm mb-xl">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary leading-tight">StudyBuddy</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">AI Study Companion</p>
+</div>
+</div>
+<nav class="flex flex-col gap-xs flex-grow">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="library_books">library_books</span>
+<span class="font-body-md text-body-md">Library</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-body-md text-body-md">Flashcards</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="psychology">psychology</span>
+<span class="font-body-md text-body-md">AI Workspace</span>
+</a>
+<div class="h-[1px] bg-outline-variant my-md"></div>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-md text-body-md">Planner</span>
+</a>
+</nav>
+<div class="mt-auto pt-md flex flex-col gap-sm">
+<button class="w-full py-md bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>New Study Session</span>
+</button>
+<div class="flex items-center gap-md p-sm hover:bg-surface-variant rounded-lg transition-all cursor-pointer">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a student in a minimalist office setting with soft, high-key lighting. The style is clean, modern, and high-contrast, featuring a diverse user with a warm, confident expression. The background is slightly blurred to emphasize the profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbJ9Z0IqW_0FMv9HGMpQD0Q1ruFwBjecslfe2YZEtGPG3cL8woDPWPqpZXHg5EExiVEaAfytroxzzyIalZOPrXG6bm5MooUwcMTf2fzFXM60k8p61stzvL_rZuiZ4I8CMEE3YM6mc1xDx7vTgXm8YbpsJ4649hAKPsHkFIQsDa72AlJB6DXFv_PghbvbxkYRuA8W7ZsiRL_M7n1abXpLfd8kiFQbffbCK7SdXHeNcRRPdKayh9U-8yGsuJBQJ4C6TZHEnIHuKZNrA"/>
+<div class="overflow-hidden">
+<p class="text-label-md font-label-md truncate">Alex Rivera</p>
+<p class="text-label-sm text-on-surface-variant truncate">Premium Member</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg md:pl-[304px] transition-all">
+<div class="flex items-center gap-md w-full max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary text-body-md" placeholder="Search flashcards..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all group relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+</button>
+<div class="w-[1px] h-6 bg-outline-variant mx-sm"></div>
+<span class="text-label-md font-label-md bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full">Pro</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:pl-[304px] pt-md pb-xl px-lg transition-all min-h-[calc(100vh-64px)] flex flex-col items-center">
+<!-- Session Progress -->
+<div class="w-full max-w-4xl mb-xl">
+<div class="flex justify-between items-end mb-sm">
+<div>
+<h2 class="text-headline-md font-headline-md">Medical Biology 101</h2>
+<p class="text-body-md text-on-surface-variant">Session: Cellular Processes</p>
+</div>
+<p class="text-label-md font-label-md text-primary" id="progress-text">14 / 20 cards</p>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-700" style="width: 70%;"></div>
+</div>
+</div>
+<!-- Flashcard Canvas -->
+<div class="flex-grow flex flex-col items-center justify-center w-full max-w-4xl gap-xl">
+<div class="perspective-1000 w-full aspect-[16/10] max-h-[500px] group cursor-pointer" id="card-container">
+<div class="flip-card-inner relative w-full h-full text-center">
+<!-- Front -->
+<div class="flip-card-front absolute inset-0 w-full h-full bg-surface-container-lowest rounded-[32px] shadow-lg border border-outline-variant flex flex-col items-center justify-center p-xl">
+<div class="absolute top-8 left-8 flex items-center gap-2 text-primary/40">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="text-label-sm font-label-sm tracking-widest uppercase">Term</span>
+</div>
+<h3 class="text-display-lg font-display-lg text-on-surface mb-md" id="card-term">Metabolism</h3>
+<p class="text-body-lg text-on-surface-variant max-w-md">Click to reveal the complex chemical processes that occur within a living organism in order to maintain life.</p>
+<div class="absolute bottom-8 right-8">
+<button class="px-lg py-sm bg-surface-container-high rounded-full text-label-md font-bold flex items-center gap-2 hover:bg-primary hover:text-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="flip">flip</span>
+                                Flip Card
+                             </button>
+</div>
+</div>
+<!-- Back -->
+<div class="flip-card-back absolute inset-0 w-full h-full bg-primary-container text-on-primary-container rounded-[32px] shadow-xl flex flex-col items-center justify-center p-xl">
+<div class="absolute top-8 left-8 flex items-center gap-2 text-on-primary-container/60">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-label-sm font-label-sm tracking-widest uppercase">Definition</span>
+</div>
+<div class="text-left w-full max-w-2xl">
+<h4 class="text-headline-lg font-headline-lg mb-md">Definition</h4>
+<p class="text-body-lg leading-relaxed mb-lg">The sum of the chemical reactions that take place within each cell of a living organism and that provide energy for vital processes and for synthesizing new organic material.</p>
+<div class="grid grid-cols-2 gap-md">
+<div class="p-md bg-white/10 rounded-xl">
+<p class="text-label-sm font-bold text-secondary-fixed mb-1">ANABOLISM</p>
+<p class="text-body-md opacity-90">Building complex molecules from simpler ones.</p>
+</div>
+<div class="p-md bg-white/10 rounded-xl">
+<p class="text-label-sm font-bold text-tertiary-fixed-dim mb-1">CATABOLISM</p>
+<p class="text-body-md opacity-90">Breaking down molecules to release energy.</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-8 right-8">
+<button class="px-lg py-sm bg-white/20 backdrop-blur-md rounded-full text-label-md font-bold flex items-center gap-2 hover:bg-white/30 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="replay">replay</span>
+                               Flip Back
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Controls -->
+<div class="w-full flex flex-col items-center gap-lg">
+<!-- Main Navigation -->
+<div class="flex items-center gap-md">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-white transition-all active:scale-90 shadow-sm" title="Previous Card">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="px-xl py-3 bg-white rounded-full shadow-sm border border-outline-variant flex items-center gap-md">
+<button class="flex items-center gap-2 px-md py-2 rounded-lg text-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="shuffle">shuffle</span>
+                            Shuffle
+                        </button>
+<div class="w-[1px] h-6 bg-outline-variant"></div>
+<div class="flex items-center gap-1">
+<button class="px-4 py-2 rounded-lg text-label-md font-bold text-secondary bg-secondary-container hover:brightness-95 transition-all">Easy</button>
+<button class="px-4 py-2 rounded-lg text-label-md font-bold text-tertiary hover:bg-tertiary-fixed transition-all">Medium</button>
+<button class="px-4 py-2 rounded-lg text-label-md font-bold text-error hover:bg-error-container transition-all">Hard</button>
+</div>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface hover:bg-primary hover:text-white transition-all active:scale-90 shadow-sm" title="Next Card">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Keyboard Shortcut Hint -->
+<div class="flex items-center gap-lg opacity-40">
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-on-background/10 rounded text-[10px] font-bold">SPACE</span>
+<span class="text-label-sm">Flip Card</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-on-background/10 rounded text-[10px] font-bold">← →</span>
+<span class="text-label-sm">Navigate</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-on-background/10 rounded text-[10px] font-bold">1-3</span>
+<span class="text-label-sm">Difficulty</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick notes -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group md:hidden">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<script>
+        // Interactivity
+        const cardContainer = document.getElementById('card-container');
+        
+        // Flip toggle
+        cardContainer.addEventListener('click', () => {
+            cardContainer.classList.toggle('flipped');
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                cardContainer.classList.toggle('flipped');
+            }
+            if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') {
+                // Visual feedback for navigation
+                const btn = e.code === 'ArrowRight' ? document.querySelector('[data-icon="arrow_forward"]') : document.querySelector('[data-icon="arrow_back"]');
+                btn.classList.add('bg-primary', 'text-white');
+                setTimeout(() => btn.classList.remove('bg-primary', 'text-white'), 150);
+                
+                // Logic to "reset" card on navigate
+                cardContainer.classList.remove('flipped');
+            }
+        });
+
+        // Ambient Background Particle Effect (Subtle)
+        const canvas = document.createElement('canvas');
+        document.body.prepend(canvas);
+        canvas.className = 'fixed inset-0 pointer-events-none opacity-20 z-0';
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for(let i=0; i<30; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    speedY: Math.random() * 0.5 - 0.25
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#004ac6';
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if(p.x > canvas.width) p.x = 0;
+                if(p.x < 0) p.x = canvas.width;
+                if(p.y > canvas.height) p.y = 0;
+                if(p.y < 0) p.y = canvas.height;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
+    </script>
+</body></html>

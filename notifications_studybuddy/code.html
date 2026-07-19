@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications - StudyBuddy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notification-card:hover .action-btns {
+            opacity: 1;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "tertiary-container": "#996100",
+                      "surface-bright": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed-variant": "#005321",
+                      "on-tertiary-fixed": "#2a1700",
+                      "error": "#ba1a1a",
+                      "primary-container": "#2563eb",
+                      "error-container": "#ffdad6",
+                      "primary": "#004ac6",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-primary-fixed": "#00174b",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#784b00",
+                      "on-primary-container": "#eeefff",
+                      "secondary-fixed-dim": "#4ae176",
+                      "surface": "#f8f9ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "on-tertiary-container": "#ffeedd",
+                      "surface-container-highest": "#d3e4fe",
+                      "secondary": "#006e2f",
+                      "outline-variant": "#c3c6d7",
+                      "on-secondary-container": "#007432",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed": "#002109",
+                      "background": "#f8f9ff",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-surface-variant": "#434655",
+                      "outline": "#737686",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "secondary-fixed": "#6bff8f",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-tint": "#0053db",
+                      "inverse-surface": "#213145",
+                      "surface-variant": "#d3e4fe",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-dim": "#cbdbf5",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "secondary-container": "#6bff8f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "unit": "4px",
+                      "margin-desktop": "48px",
+                      "max-width": "1440px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 hidden md:flex flex-col bg-surface-container-lowest shadow-sm z-50 p-md overflow-y-auto">
+<div class="mb-xl px-sm">
+<span class="text-headline-md font-headline-md font-bold text-primary">StudyBuddy</span>
+<p class="text-label-sm text-on-surface-variant">AI Study Companion</p>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-label-md">Library</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+<span class="font-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md">AI Workspace</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-label-md">Flashcards</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-label-md">Quiz</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md">Planner</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary font-label-md py-md rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Study Session
+            </button>
+<div class="mt-lg flex items-center gap-md px-sm">
+<img class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="Close up portrait of a college student, friendly expression, natural lighting, high-quality digital photography, minimalist professional profile style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSxryVGOTPelrPdN6e92W6F5OVbD4KAAYtp_7iHbA-jWt-ggqrlpsS9W9o8tMi6E2YZS9kjdWg3b0kYB5hROenwVjTwd481NPprn7sst7wSXAP54mHYQelFWcTZaSUMIS71ipmmHZFp9RIQQJ0EFE-Z9q8uMJ2D3LocQNR3uAlUnGFnGoas4XpMmdlQDqbXywgi-z0AtcaFbLhAH1smy4VD82iopS5LNiZIkAB2xKVZUbJ1ATspXPDeK4mlBJH9-BmVRyqN0LevPo"/>
+<div class="flex flex-col">
+<span class="text-label-md font-bold">Alex Johnson</span>
+<span class="text-label-sm text-on-surface-variant">Premium Member</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top AppBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex items-center justify-between px-lg md:pl-[304px]">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 py-2 focus:ring-2 focus:ring-primary" placeholder="Search notifications or courses..." type="text"/>
+</div>
+<span class="md:hidden font-headline-md font-bold text-primary">StudyBuddy</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="md:hidden hover:bg-surface-container-high rounded-full p-2 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] p-md md:p-lg lg:p-xl max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<section class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md animate-slide-in">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Notifications Center</h1>
+<p class="text-body-md text-on-surface-variant max-w-2xl mt-sm">Stay updated with your study progress, upcoming exams, and AI-powered insights for your academic journey.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-sm text-primary font-label-md hover:bg-primary/5 rounded-lg transition-all border border-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="done_all">done_all</span>
+                    Mark all as read
+                </button>
+<button class="flex md:hidden items-center gap-xs px-md py-sm bg-surface-container-high text-on-surface rounded-lg">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</section>
+<!-- Filters Bar (Desktop) -->
+<section class="mb-lg flex items-center gap-sm overflow-x-auto pb-2 scrollbar-hide animate-slide-in" style="animation-delay: 0.1s">
+<button class="px-md py-2 bg-primary text-on-primary rounded-full font-label-md whitespace-nowrap">All</button>
+<button class="px-md py-2 bg-surface-container text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md transition-colors whitespace-nowrap">AI Updates</button>
+<button class="px-md py-2 bg-surface-container text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md transition-colors whitespace-nowrap">Exams</button>
+<button class="px-md py-2 bg-surface-container text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md transition-colors whitespace-nowrap">Streaks</button>
+<button class="px-md py-2 bg-surface-container text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md transition-colors whitespace-nowrap">Reminders</button>
+<button class="px-md py-2 bg-surface-container text-on-surface-variant hover:bg-surface-container-high rounded-full font-label-md transition-colors whitespace-nowrap">System</button>
+</section>
+<!-- Bento Grid Notification Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Main Notifications Feed -->
+<div class="lg:col-span-2 space-y-md">
+<!-- Unread Notification: AI Processing -->
+<div class="notification-card group bg-surface-container-lowest p-md rounded-xl shadow-sm border-l-4 border-primary flex gap-md animate-slide-in" style="animation-delay: 0.2s">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface">AI Summary Ready</h3>
+<span class="text-label-sm text-primary font-bold">2m ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Your lecture recording "Advanced Neurobiology: Synaptic Plasticity" has been processed. Summary and 15 flashcards are ready for review.</p>
+<div class="mt-md flex gap-sm opacity-0 group-hover:opacity-100 transition-opacity action-btns">
+<button class="px-md py-2 bg-primary text-on-primary rounded-lg text-label-sm">Review Now</button>
+<button class="px-md py-2 border border-outline-variant text-on-surface-variant rounded-lg text-label-sm">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Notification: Exam Reminder -->
+<div class="notification-card group bg-surface-container-lowest p-md rounded-xl shadow-sm border-l-4 border-error flex gap-md animate-slide-in" style="animation-delay: 0.3s">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="event_upcoming">event_upcoming</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface">Exam Alert: Macroeconomics</h3>
+<span class="text-label-sm text-on-surface-variant">1h ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Your mid-term exam is scheduled in 48 hours. You've completed 65% of your planned study sessions for this subject.</p>
+<div class="mt-md flex gap-sm action-btns opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-md py-2 bg-error text-on-error rounded-lg text-label-sm">Open Planner</button>
+</div>
+</div>
+</div>
+<!-- Notification: Streak Update -->
+<div class="notification-card group bg-surface-container-lowest p-md rounded-xl shadow-sm border-l-4 border-secondary flex gap-md animate-slide-in" style="animation-delay: 0.4s">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface">15-Day Study Streak!</h3>
+<span class="text-label-sm text-on-surface-variant">4h ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Incredible consistency, Alex! You've reached a 15-day streak. You've earned 250 bonus points for your dedication.</p>
+<div class="mt-md flex items-center gap-xs">
+<div class="h-2 w-32 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-full"></div>
+</div>
+<span class="text-label-sm text-secondary font-bold">Level Up!</span>
+</div>
+</div>
+</div>
+<!-- Notification: System Update -->
+<div class="notification-card group bg-surface-container-lowest p-md rounded-xl shadow-sm border-l-4 border-outline flex gap-md animate-slide-in" style="animation-delay: 0.5s">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface">New AI Model Upgrade</h3>
+<span class="text-label-sm text-on-surface-variant">Yesterday</span>
+</div>
+<p class="text-body-md text-on-surface-variant">We've updated our note-taking AI. Flashcard generation is now 40% faster and supports diagram recognition from PDFs.</p>
+</div>
+</div>
+<!-- Load More Button -->
+<button class="w-full py-md border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant font-label-md hover:bg-surface-container-low transition-colors">
+                    Load older notifications
+                </button>
+</div>
+<!-- Sidebar Insights (Bento Style) -->
+<div class="space-y-lg">
+<!-- Achievement Box -->
+<div class="bg-primary-container text-on-primary-container p-lg rounded-2xl shadow-lg relative overflow-hidden animate-slide-in" style="animation-delay: 0.3s">
+<div class="relative z-10">
+<h4 class="font-bold text-headline-md mb-2">Academic Pulse</h4>
+<p class="text-body-md opacity-90 mb-4">You're more productive than 82% of students this week.</p>
+<div class="flex items-center gap-sm mb-6">
+<div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<span class="font-bold">+12% vs last week</span>
+</div>
+<button class="w-full bg-white text-primary font-bold py-2 rounded-lg text-label-sm">View Analytics</button>
+</div>
+<!-- Decorative background graphic -->
+<div class="absolute -right-10 -bottom-10 opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-[120px]" data-icon="psychology">psychology</span>
+</div>
+</div>
+<!-- Quick Settings -->
+<div class="bg-surface-container-lowest p-lg rounded-2xl shadow-sm border border-outline-variant/30 animate-slide-in" style="animation-delay: 0.4s">
+<h4 class="font-bold text-on-surface mb-md">Preferences</h4>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-md font-bold">Email Alerts</span>
+<span class="text-label-sm text-on-surface-variant">Daily digest</span>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full absolute right-1"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-md font-bold">Sound Effects</span>
+<span class="text-label-sm text-on-surface-variant">On completion</span>
+</div>
+<div class="w-12 h-6 bg-surface-variant rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full absolute left-1"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-label-md font-bold">Push Notifications</span>
+<span class="text-label-sm text-on-surface-variant">Instant updates</span>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full absolute right-1"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Map -->
+<div class="bg-surface-container-lowest p-lg rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden animate-slide-in" style="animation-delay: 0.5s">
+<h4 class="font-bold text-on-surface mb-sm">Study Locations</h4>
+<p class="text-label-sm text-on-surface-variant mb-md">Based on your login locations</p>
+<div class="h-40 rounded-xl overflow-hidden mb-md relative">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist map interface showing central London, with subtle blue and green tones to match the academic design system. Minimalist street layout with a few highlighted location markers in primary blue." data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFr9IHJbwrIOiCFKuL3t6MiGtx4uips3ElpClviu0GwnNlPagt3bJnu1AM-aoyD1p5eY3gcSryqBU8sA3EUnwffeAMFHPPQxILEK3p6Z-kFT2aLstJfiecflAY__rLSqDr4V7dADVNhN_Ts6_Iwm_L8QULUEzNMTGrNzbXcMH5f0gSCiWJvz4V--Udnyu46tpu4ysJWQtbNL4y3MZbK4kgHihZdhTZBsiqQrTfO8NgGkbcRcXL_C-idK8oE1_9qW9fzbRCUz-WCK4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="flex items-center gap-xs text-primary font-bold text-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="pin_drop">pin_drop</span>
+                        Central Library, London
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface border-t border-outline-variant flex items-center justify-around px-md z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-label-sm">AI Lab</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="text-[10px] font-label-sm">Alerts</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[10px] font-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for notification dismissal
+        document.querySelectorAll('.notification-card button').forEach(button => {
+            if(button.textContent.trim() === 'Dismiss') {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.notification-card');
+                    card.style.transition = 'all 0.3s ease';
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateX(50px)';
+                    setTimeout(() => {
+                        card.remove();
+                    }, 300);
+                });
+            }
+        });
+
+        // Toggle switches mock interaction
+        document.querySelectorAll('.relative.cursor-pointer').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const dot = this.querySelector('div');
+                const isSelected = this.classList.contains('bg-primary');
+                
+                if(isSelected) {
+                    this.classList.replace('bg-primary', 'bg-surface-variant');
+                    dot.classList.replace('right-1', 'left-1');
+                } else {
+                    this.classList.replace('bg-surface-variant', 'bg-primary');
+                    dot.classList.replace('left-1', 'right-1');
+                }
+            });
+        });
+
+        // Horizontal scroll momentum for filters
+        const filterContainer = document.querySelector('section.overflow-x-auto');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        filterContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - filterContainer.offsetLeft;
+            scrollLeft = filterContainer.scrollLeft;
+        });
+        filterContainer.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+        filterContainer.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+        filterContainer.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - filterContainer.offsetLeft;
+            const walk = (x - startX) * 2;
+            filterContainer.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body></html>
